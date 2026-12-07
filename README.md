@@ -1,0 +1,13 @@
+# slides
+
+Presentaciones publicadas como sitio estático (GitHub Pages). Una carpeta por presentación:
+
+`https://leonchavezm.github.io/slides/<carpeta>/`
+
+- Cada carpeta lleva sólo lo necesario para verla: `index.html`, `deck/`, `fonts/`, `media/` y, si aplica, el PDF. Nada interno (fuentes, BI, guion, scripts).
+- Todo va con `noindex` y `robots.txt` bloquea a los buscadores: el link no se lista, pero quien lo tenga lo abre.
+- La raíz no enlaza a ninguna presentación.
+
+| Carpeta | Presentación | Origen |
+|---|---|---|
+| `la-red-caso-por-caso/` | La red, caso por caso (DataWing, v0.2) | `entregables/infraestructura-planes-vuelo_2026-12-09/` del proyecto DataWing Aenor |
