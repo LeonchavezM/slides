@@ -1,0 +1,532 @@
+/* ============================================================
+   DataWing — the deck's own identity and visuals (prefix dw-). Same contract as the engine: tokens only (every color
+   is a color-mix() of the brand base written by _src/brand.mjs), entries with from + backwards under .is-on, the
+   final state for #grid .th, nothing moves with reduced motion.
+   Three blocks:
+   - local:tokens   the night palette, derived from the brand (manual 2024, J-11).
+   - local:theme    the engine's slide, divider, cover, chrome and panes restyled as "Red de noche".
+   - visuals        the 3D map and the pieces drawn for this deck.
+   ============================================================ */
+
+/* ---------- local:tokens ---------- */
+:root{
+  --dw-night:var(--c-deep);                                                     /* grafito: the night */
+  --dw-night-2:color-mix(in srgb,var(--c-deep) 78%,black);                      /* deeper night, under the map */
+  --dw-night-3:color-mix(in srgb,var(--c-x-silver) 7%,var(--c-deep));           /* a raised surface on the night */
+  --dw-energy:var(--c-accent);                                                  /* the current: 400 kV, flights, emphasis */
+  --dw-energy-hi:color-mix(in srgb,var(--c-accent) 55%,var(--c-paper));
+  --dw-energy-glow:color-mix(in srgb,var(--c-accent) 42%,transparent);
+  --dw-energy-haze:color-mix(in srgb,var(--c-accent) 14%,transparent);
+  --dw-silver:var(--c-x-silver);                                                /* the secondary grid: 220 kV, relief */
+  --dw-mist:var(--c-x-mist);                                                    /* text on the night */
+  --dw-text-2:color-mix(in srgb,var(--c-x-silver) 88%,transparent);
+  --dw-text-3:color-mix(in srgb,var(--c-x-silver) 62%,transparent);
+  --dw-hair:color-mix(in srgb,var(--c-x-silver) 20%,transparent);
+  --dw-hair-2:color-mix(in srgb,var(--c-x-silver) 34%,transparent);
+  --dw-grat:color-mix(in srgb,var(--c-x-silver) 5%,transparent);               /* graticule on the night */
+  --dw-relief:color-mix(in srgb,var(--c-x-silver) 30%,transparent);
+  --dw-floor:color-mix(in srgb,var(--c-x-silver) 6%,var(--c-deep));
+  --dw-floor-hot:color-mix(in srgb,var(--c-accent) 15%,var(--c-deep));
+  --dw-danger:var(--c-alert);                                                   /* danger zones only */
+  --dw-danger-fill:color-mix(in srgb,var(--c-alert) 16%,transparent);
+  --dw-plan-grid:color-mix(in srgb,var(--c-ink) 6%,transparent);                /* graph paper of the "plano" slides */
+  --dw-plan-line:color-mix(in srgb,var(--c-ink) 70%,var(--c-canvas));
+}
+
+/* ---------- local:theme ---------- */
+/* The night: graphite with a faint graticule and the glow of the grid coming from below. */
+.slide--dark{
+  background:
+    radial-gradient(1200px 700px at 12% 118%,var(--dw-energy-haze),transparent 62%),
+    repeating-linear-gradient(0deg,var(--dw-grat) 0 1px,transparent 1px 96px),
+    repeating-linear-gradient(90deg,var(--dw-grat) 0 1px,transparent 1px 96px),
+    var(--dw-night);
+  color:var(--dw-mist);
+}
+#deck[data-tone=dark]{background:var(--dw-night)}
+/* The plan: technical drawings on fog with graph paper. */
+.slide:not(.slide--dark){
+  background:
+    repeating-linear-gradient(0deg,var(--dw-plan-grid) 0 1px,transparent 1px 48px),
+    repeating-linear-gradient(90deg,var(--dw-plan-grid) 0 1px,transparent 1px 48px),
+    var(--c-canvas);
+}
+h1,h2{letter-spacing:-.045em}
+.slide--dark h2{color:var(--dw-mist)}
+.slide--dark .lead{color:var(--dw-text-2)}
+/* The kicker is an instrument tag: mono, a lit tick before it. */
+.kicker{font:500 18px/1 var(--f-mono);letter-spacing:.16em}
+.kicker::before{content:'';width:28px;height:3px;border-radius:2px;background:currentColor}
+.slide--dark .kicker{color:var(--dw-energy)}
+.slide--dark .kicker::before{box-shadow:0 0 12px var(--dw-energy-glow)}
+.dw-tag{font:500 15px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dw-text-3)}
+.slide:not(.slide--dark) .dw-tag{color:var(--ink-3)}
+
+/* Chrome and progress: the bar is a live wire. */
+#chrome{font-family:var(--f-mono);font-size:15px;letter-spacing:.06em}
+#chrome .logo{color:var(--dw-energy)}
+#chrome.on-dark{color:var(--dw-text-3)}
+#chrome.on-dark .logo{color:var(--dw-energy)}
+#bar{height:3px;background:var(--dw-energy)}
+#chrome.on-dark+#bar{background:var(--dw-energy);box-shadow:0 0 14px var(--dw-energy-glow)}
+
+/* Panes on the night: dark glass with a hairline, never a white card. */
+.slide--dark .pane{background:var(--dw-night-3);border-color:var(--dw-hair);color:var(--dw-mist)}
+.slide--dark .pane small{color:var(--dw-energy);font-family:var(--f-mono);letter-spacing:.14em}
+.slide--dark .pane>p,.slide--dark .pane dd{color:var(--dw-mist)}
+.slide--dark .pane dt{color:var(--dw-text-3);font-family:var(--f-mono);letter-spacing:.12em}
+.slide--dark .hint{color:var(--dw-text-3)}
+.slide--dark .hint .ico{color:var(--dw-energy)}
+
+/* Dividers: "circuito 0N / 05", a span of the line crossing the slide (drawn by local.js), this section's tower lit. */
+.divider{justify-content:flex-end;padding-bottom:150px}
+.divider .big{display:flex;align-items:baseline;gap:22px;font-size:150px;color:var(--dw-energy);text-shadow:0 0 40px var(--dw-energy-glow)}
+.divider .big::before{content:'CIRCUITO';font:500 22px/1 var(--f-mono);letter-spacing:.3em;color:var(--dw-text-3);text-shadow:none}
+.divider .big::after{content:'/ 05';font:500 46px/1 var(--f-mono);letter-spacing:0;color:var(--dw-text-3);text-shadow:none}
+.divider h2{color:var(--dw-mist);font-size:96px}
+.divider .hero{opacity:.3}
+.sec-rail li{font-family:var(--f-mono);font-size:14px;letter-spacing:.04em}
+.sec-rail li::before{height:2px;background:var(--dw-hair-2)}
+.sec-rail li.past::before{background:var(--dw-silver)}
+.sec-rail li.on::before{height:3px;background:var(--dw-energy);box-shadow:0 0 16px var(--dw-energy-glow)}
+.sec-rail li.on b{color:var(--dw-energy)}
+.slide.divider>svg.dw-span{position:absolute;left:0;right:0;top:160px;height:300px;width:100%;pointer-events:none;overflow:visible}
+.dw-span-wire{fill:none;stroke:var(--dw-hair-2);stroke-width:1.6}
+.dw-span-wire.is-live{stroke:var(--dw-energy);stroke-width:2.4;filter:drop-shadow(0 0 6px var(--dw-energy-glow))}
+.dw-span-flow{fill:none;stroke:var(--dw-energy-hi);stroke-width:2.4;stroke-dasharray:3 46;stroke-linecap:round}
+.dw-span-tower{fill:none;stroke:var(--dw-hair-2);stroke-width:1.6;stroke-linejoin:round}
+.dw-span-tower.is-live{stroke:var(--dw-energy);filter:drop-shadow(0 0 8px var(--dw-energy-glow))}
+.dw-span-n{font:500 15px/1 var(--f-mono);letter-spacing:.14em;fill:var(--dw-text-3)}
+.dw-span-n.is-live{fill:var(--dw-energy)}
+
+/* The cover: the country at night, the 3D map at full bleed, the official logo. */
+.cover.slide--dark{padding:96px 120px 120px;color:var(--dw-mist)}
+.cover.slide--dark .logo{height:76px;width:calc(76px * var(--logo-ratio,3));color:var(--dw-energy);position:relative;z-index:2}
+.cover h1{font-size:132px;margin-top:auto;max-width:900px;position:relative;z-index:2;text-shadow:0 2px 30px var(--dw-night)}
+.cover .lead{position:relative;z-index:2;max-width:760px;font-size:30px;color:var(--dw-text-2)}
+.cover .kicker{position:relative;z-index:2;margin-top:40px}
+.cover .meta{position:relative;z-index:2;gap:48px;font-size:19px;color:var(--dw-text-2)}
+.cover .meta b{color:var(--dw-energy);font:500 14px/1.6 var(--f-mono);letter-spacing:.14em;text-transform:uppercase}
+.dw-cover-map{position:absolute;inset:-20px -80px 30px 560px;z-index:1}
+.dw-cover-map .dw-map{width:100%;height:100%}
+.dw-cover-veil{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,var(--dw-night) 0,var(--dw-night) 22%,transparent 50%),linear-gradient(0deg,var(--dw-night) 0,transparent 30%)}
+
+/* ---------- visuals: 3D grid map ---------- */
+.dw-map{display:block;overflow:visible;cursor:grab;touch-action:none;user-select:none}
+.dw-map[data-settling]{cursor:grabbing}
+#grid .dw-map{cursor:default}
+.dw-map-r{fill:var(--dw-floor);stroke:var(--dw-hair);stroke-width:1;stroke-linejoin:round;transition:fill .45s var(--e-out),stroke .45s var(--e-out)}
+.dw-map-r.is-hot{fill:var(--dw-floor-hot);stroke:var(--dw-energy)}
+.dw-map-relief{fill:none;stroke:var(--dw-relief);stroke-width:.9;stroke-linejoin:round}
+.dw-map-kv{fill:none;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.dw-map-kv--220{stroke:var(--dw-silver);stroke-width:1.1;opacity:.75}
+.dw-map-kv--400{stroke:var(--dw-energy);stroke-width:1.9}
+.dw-map-kv--glow{stroke:var(--dw-energy-glow);stroke-width:7;filter:blur(3px)}
+.dw-map-kv--pulse{stroke:var(--dw-energy-hi);stroke-width:2.2;stroke-dasharray:2 46;opacity:0}
+.dw-map-subs{fill:none;stroke:var(--dw-mist);stroke-width:3.6;stroke-linecap:round;opacity:0;transition:opacity .45s var(--e-out)}
+.dw-map-subs.is-hot{opacity:.9}
+.dw-map-inset-box{fill:none;stroke:var(--dw-hair-2);stroke-width:1;stroke-dasharray:4 6}
+.has-hot .dw-map-r:not(.is-hot){fill:var(--dw-floor)}
+
+/* The current runs along the 400 kV lines once the map has landed. */
+.is-on .dw-map:not([data-settling]) .dw-map-kv--pulse{opacity:1;animation:dw-flow 2.2s linear infinite}
+@keyframes dw-flow{to{stroke-dashoffset:-48}}
+.is-on .dw-map-kv--220{animation:fade-in 1s var(--e-out) backwards;animation-delay:.6s}
+.is-on .dw-map-kv--glow{animation:fade-in 1.4s var(--e-out) backwards;animation-delay:1.2s}
+
+/* Slide 4: the map takes the stage; the companies are the instrument panel on the right. */
+.dw-red{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 560px;gap:36px;margin-top:22px}
+.dw-red-stage{position:relative;min-height:0;display:flex;flex-direction:column}
+.dw-red-stage .dw-map{flex:1;min-height:0;width:100%;height:100%}
+.dw-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;font:500 14px/1.4 var(--f-mono);letter-spacing:.04em;color:var(--dw-text-3)}
+.dw-legend i{display:inline-block;width:30px;margin-right:9px;vertical-align:middle;border-radius:2px}
+.dw-legend .k400{height:3px;background:var(--dw-energy);box-shadow:0 0 8px var(--dw-energy-glow)}
+.dw-legend .k220{height:2px;background:var(--dw-silver)}
+.dw-legend .kzone{height:12px;background:var(--dw-floor-hot);border:1px solid var(--dw-energy)}
+.dw-legend .ksub{width:8px;height:8px;border-radius:50%;background:var(--dw-mist)}
+.dw-legend .kmdt{height:0;border-top:1px dashed var(--dw-relief)}
+.dw-attrib{margin:8px 0 0;font:400 12px/1.4 var(--f-mono);color:var(--dw-text-3)}
+.dw-red-side{display:grid;grid-template-rows:auto minmax(0,1fr);gap:16px;min-height:0}
+.dw-cos{display:grid;gap:6px}
+.dw-co{display:grid;grid-template-columns:14px 1fr auto;align-items:center;gap:14px;padding:12px 18px;border-radius:var(--r-ctl);border:1px solid var(--dw-hair);
+  background:transparent;font:inherit;color:var(--dw-mist);text-align:left;cursor:pointer;transition:border-color .3s var(--e-out),background .3s var(--e-out)}
+.dw-co::before{content:'';width:10px;height:10px;border-radius:50%;border:1.5px solid var(--dw-text-3);transition:all .3s var(--e-out)}
+.dw-co b{font-size:21px;letter-spacing:-.01em}
+.dw-co small{margin-left:8px;font-size:15px;font-weight:var(--w-reg);color:var(--dw-text-3)}
+.dw-co span{font:500 20px/1 var(--f-mono);letter-spacing:-.02em;color:var(--dw-text-2)}
+.dw-co.is-hot,.dw-co.is-picked,.dw-co:focus-visible{border-color:var(--dw-energy);background:var(--dw-energy-haze)}
+.dw-co.is-hot::before,.dw-co.is-picked::before{background:var(--dw-energy);border-color:var(--dw-energy);box-shadow:0 0 10px var(--dw-energy-glow)}
+.dw-co.is-hot span,.dw-co.is-picked span{color:var(--dw-energy)}
+.dw-red-panel{display:grid;min-height:0}
+.dw-red-panel .pane{padding:20px 26px;gap:4px}
+.dw-red-panel .pane dd{font-size:18px}
+.is-on .dw-co{animation:fade-in .5s var(--e-out) backwards;animation-delay:calc(.9s + var(--k,0) * .1s)}
+
+/* ---------- final states: overview thumbnails and reduced motion ---------- */
+#grid .th .dw-co,#grid .th .dw-map-kv,#grid .th .dw-span *{animation:none}
+@media (prefers-reduced-motion:reduce){
+  .is-on .dw-co,.is-on .dw-map-kv,.is-on .dw-map .dw-map-kv--pulse,.is-on .dw-span *{animation:none}
+  .dw-map-r,.dw-map-subs,.dw-co{transition:none}
+}
+
+/* Dividers: the current walks the live span, tower to tower. */
+.is-on .dw-span-flow{animation:dw-flow-span 2.4s linear infinite;animation-delay:calc(var(--k,0) * .25s)}
+@keyframes dw-flow-span{to{stroke-dashoffset:-49}}
+.is-on .dw-span-tower,.is-on .dw-span-wire{animation:fade-in .8s var(--e-out) backwards;animation-delay:.3s}
+.dw-map-inset-box[hidden]{display:none}
+.dw-red-panel{align-content:start}
+
+/* ---------- visuals: the four-mode panorama (slides 9-12, carried) ---------- */
+/* Same box on the four slides (data-carry="modos"): only what differs changes between them. */
+.dw-pano{position:absolute;left:120px;right:120px;bottom:118px;height:430px;display:grid;grid-template-columns:repeat(4,1fr)}
+.dw-pano-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.dw-pano-ground{fill:var(--dw-floor);stroke:var(--dw-hair-2);stroke-width:1.2}
+.dw-pano-sep{fill:none;stroke:var(--dw-hair);stroke-width:1;stroke-dasharray:3 7}
+.dw-pano-wire{fill:none;stroke:var(--dw-silver);stroke-width:1.2;opacity:.7}
+.dw-px{color:var(--dw-silver)}
+.dw-bldg{fill:none;stroke:var(--dw-silver);stroke-width:1.75;stroke-linecap:round}
+.dw-pilot{color:var(--dw-mist)}
+.dw-craft .dw-px{color:var(--dw-energy)}
+.dw-craft{filter:drop-shadow(0 0 8px var(--dw-energy-glow))}
+.dw-path{fill:none;stroke:var(--dw-energy);stroke-width:1.6;stroke-dasharray:6 8;opacity:.85}
+.dw-scan{fill:var(--dw-energy-haze);stroke:none}
+.dw-scan-line{stroke:var(--dw-energy);stroke-width:2;filter:drop-shadow(0 0 6px var(--dw-energy-glow))}
+.dw-ring{fill:none;stroke:var(--dw-mist);stroke-width:1.2;stroke-dasharray:2 6}
+.dw-ring-n{font:500 15px/1 var(--f-mono);letter-spacing:.08em;fill:var(--dw-mist)}
+.dw-danger{fill:var(--dw-danger-fill);stroke:var(--dw-danger);stroke-width:1.2;stroke-dasharray:4 4}
+.dw-pad{fill:none;stroke:var(--dw-mist);stroke-width:1.6}
+.dw-only{display:none}
+.dw-pano[data-mode=m1] .dw-only[data-z=m1],.dw-pano[data-mode=m2] .dw-only[data-z=m2],.dw-pano[data-mode=m3] .dw-only[data-z=m3]{display:inline}
+.dw-z{transition:opacity .5s var(--e-out)}
+.dw-pano[data-mode] .dw-z,.dw-pano[data-mode] .dw-pz{opacity:.2}
+.dw-pano[data-mode=m1] [data-z=m1],.dw-pano[data-mode=m2] [data-z=m2],.dw-pano[data-mode=m3] [data-z=m3]{opacity:1}
+.dw-pz{position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:0 22px;transition:opacity .5s var(--e-out)}
+.dw-pz-hd{display:flex;flex-direction:column;gap:8px}
+.dw-pz-hd .dw-tag{color:var(--dw-energy)}
+.dw-pz-hd b{font-size:21px;line-height:1.2;color:var(--dw-mist)}
+.dw-pano[data-mode] .dw-pz-hd{visibility:hidden}
+.dw-pz-ft{display:flex;flex-direction:column;gap:8px;padding-bottom:4px}
+.dw-pz-ft span{font-size:16px;line-height:1.3;color:var(--dw-text-2)}
+.dw-gate{align-self:flex-start;font:500 13px/1 var(--f-mono);font-style:normal;letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;border-radius:999px;border:1px solid var(--dw-hair-2);color:var(--dw-text-2)}
+.dw-gate--ok{border-color:var(--dw-energy);color:var(--dw-energy)}
+.dw-gate--lock{border-style:dashed}
+
+/* Entrance on slide 9: environment by environment, then the flights. */
+.is-on .dw-pano .dw-z,.is-on .dw-pano .dw-pz{animation:fade-in .7s var(--e-out) backwards}
+.is-on .dw-pano [data-z=m2]{animation-delay:.35s}
+.is-on .dw-pano [data-z=m3]{animation-delay:.7s}
+.is-on .dw-pano [data-z=m4]{animation-delay:1.05s}
+.is-on .dw-craft{animation:dw-bob 3.2s var(--e-io) infinite alternate}
+.is-on .dw-craft--2{animation-delay:-1.6s}
+@keyframes dw-bob{from{translate:0 -3px}to{translate:0 4px}}
+.is-on .dw-path{animation:dw-dash 2.6s linear infinite}
+@keyframes dw-dash{to{stroke-dashoffset:-28}}
+.is-on .dw-scan-line{animation:dw-scan 2.4s var(--e-io) infinite alternate}
+@keyframes dw-scan{from{translate:0 -150px;scale:.45 1;opacity:.3}to{translate:0 0;scale:1 1;opacity:1}}
+.dw-scan-line{transform-box:fill-box;transform-origin:center}
+/* A carried slide keeps the panorama still: only its lit environment and its own overlays change. */
+.carry-in .dw-pano .dw-z,.carry-in .dw-pano .dw-pz{animation:none}
+.is-on .dw-pano .dw-only{animation:fade-in .8s var(--e-out) .3s backwards}
+
+/* The stage slides: five readouts of an instrument above the panorama. */
+.dw-stage h2{font-size:56px}
+.dw-read{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:34px;border-top:1px solid var(--dw-hair-2);border-bottom:1px solid var(--dw-hair)}
+.dw-cell{display:flex;flex-direction:column;gap:8px;padding:18px 22px 20px;border-left:1px solid var(--dw-hair)}
+.dw-cell:first-child{border-left:0;padding-left:0}
+.dw-cell small{font:500 13px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dw-text-3)}
+.dw-cell b{font-size:24px;line-height:1.18;letter-spacing:-.01em;color:var(--dw-mist)}
+.dw-cell p{margin:0;font-size:16px;line-height:1.35;color:var(--dw-text-2)}
+.dw-cell--gate{background:linear-gradient(180deg,var(--dw-energy-haze),transparent);box-shadow:inset 0 2px 0 var(--dw-energy)}
+.dw-cell--gate small,.dw-cell--gate b{color:var(--dw-energy)}
+.is-on .dw-cell{animation:enter .55s var(--e-out) backwards;animation-delay:calc(.25s + var(--k) * 90ms)}
+.dw-exit{margin:18px 0 0;max-width:1400px;font-size:19px;line-height:1.4;color:var(--dw-text-2)}
+.dw-exit small{font:500 13px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dw-energy);margin-right:12px}
+.dw-exit b{color:var(--dw-mist)}
+.stage-hd .id{font-family:var(--f-mono)}
+
+#grid .th :is(.dw-z,.dw-pz,.dw-craft,.dw-path,.dw-scan-line,.dw-cell,.dw-only){animation:none}
+@media (prefers-reduced-motion:reduce){
+  .is-on :is(.dw-z,.dw-pz,.dw-craft,.dw-path,.dw-scan-line,.dw-cell,.dw-only){animation:none}
+  .dw-z,.dw-pz{transition:none}
+}
+.slide--dark .stage-hd .pill{background:transparent;border:1px solid var(--dw-energy);color:var(--dw-energy)}
+.slide--dark .stage-hd .size{background:transparent;color:var(--dw-text-3);padding-left:0}
+.slide--dark .stage-hd .id{background:var(--dw-energy);color:var(--dw-night)}
+
+/* ---------- visuals: five spans of a line (agenda 2, recap 19) ---------- */
+.dw-vanos{gap:8px;justify-content:center}
+.dw-vanos-line{width:100%}
+.dw-vanos-svg{display:block;width:100%;height:auto;overflow:visible}
+.dw-vanos-ground{fill:none;stroke:var(--dw-hair-2);stroke-width:1}
+.dw-van-w{fill:none;stroke:var(--dw-hair-2);stroke-width:1.6}
+.dw-van-live{fill:none;stroke:var(--dw-energy);stroke-width:2.6;opacity:0;filter:drop-shadow(0 0 6px var(--dw-energy-glow));transition:opacity .35s var(--e-out)}
+.dw-van-drone{opacity:0;transition:opacity .3s var(--e-out)}
+.dw-van-drone .dw-px{color:var(--dw-energy)}
+.dw-van.is-hot .dw-van-live,.dw-vanos--all .dw-van-live{opacity:1}
+.dw-van.is-hot .dw-van-drone{opacity:1;animation:dw-van-fly 2.6s var(--e-io) infinite}
+@keyframes dw-van-fly{from{translate:0 0}50%{translate:120px 22px}to{translate:240px 0}}
+.dw-vanos-txt{display:grid;grid-template-columns:repeat(5,1fr);gap:0}
+.dw-van-it{display:flex;flex-direction:column;gap:10px;padding:22px 26px 26px;border:0;border-left:1px solid var(--dw-hair);background:transparent;font:inherit;text-align:left;color:var(--dw-mist);cursor:pointer;transition:background .3s var(--e-out)}
+div.dw-van-it{cursor:default}
+.dw-van-it:first-child{border-left:0}
+.dw-van-it .dw-tag{color:var(--dw-energy)}
+.dw-van-it b{font-size:27px;line-height:1.15;letter-spacing:-.015em}
+.dw-van-it>span:last-child{font-size:18px;line-height:1.4;color:var(--dw-text-2)}
+button.dw-van-it.is-picked,button.dw-van-it:focus-visible{background:linear-gradient(180deg,var(--dw-energy-haze),transparent)}
+.dw-vanos .hint{margin-top:14px}
+.is-on .dw-van-it{animation:enter .55s var(--e-out) backwards;animation-delay:calc(.5s + var(--k) * 110ms)}
+.is-on .dw-vanos--all .dw-van-live{animation:dw-draw-van .9s var(--e-io) backwards}
+.is-on .dw-vanos--all [data-id=v1] .dw-van-live{animation-delay:.25s}
+.is-on .dw-vanos--all [data-id=v2] .dw-van-live{animation-delay:.5s}
+.is-on .dw-vanos--all [data-id=v3] .dw-van-live{animation-delay:.75s}
+.is-on .dw-vanos--all [data-id=v4] .dw-van-live{animation-delay:1s}
+@keyframes dw-draw-van{from{opacity:0}}
+.dw-next{display:flex;align-items:center;gap:16px;margin:26px 0 0;font-size:22px;color:var(--dw-text-2)}
+.dw-next .ico{font-size:30px;color:var(--dw-energy)}
+.dw-next b{color:var(--dw-mist)}
+
+/* ---------- visuals: helicopter vs drone, two instruments (13) ---------- */
+.dw-vs{gap:34px}
+.dw-inst header{margin-bottom:18px}
+.dw-inst header .dw-tag{color:var(--dw-energy)}
+.dw-scale{position:relative;height:190px;margin:0 10px}
+.dw-axis{position:absolute;left:0;right:0;bottom:0;height:30px;border-top:1px solid var(--dw-hair-2)}
+.dw-tick{position:absolute;left:calc(var(--v) / var(--max) * 100%);top:8px;translate:-50% 0;font:500 14px/1 var(--f-mono);color:var(--dw-text-3)}
+.dw-tick::before{content:'';position:absolute;left:50%;top:-14px;height:6px;border-left:1px solid var(--dw-hair-2)}
+.dw-band{position:absolute;left:calc(var(--a) / var(--max) * 100%);width:calc((var(--b) - var(--a)) / var(--max) * 100%);height:44px;display:flex;align-items:center;gap:12px;border-radius:6px;white-space:nowrap}
+.dw-band .ico{flex:none;font-size:40px;width:1.6em}
+.dw-band span{font-size:19px;color:var(--dw-text-2)}
+.dw-band b{font:600 21px/1 var(--f-mono);color:var(--dw-mist);margin-right:6px}
+.dw-band--vtol{bottom:110px;justify-content:center;background:var(--dw-energy);box-shadow:0 0 22px var(--dw-energy-glow)}
+.dw-band--vtol .ico{color:var(--dw-night)}
+.dw-band--vtol span{position:absolute;left:0;bottom:calc(100% + 10px)}
+.dw-band--los{bottom:44px;justify-content:flex-end;padding:0 16px;background:repeating-linear-gradient(135deg,var(--dw-hair-2) 0 2px,transparent 2px 9px);border:1px solid var(--dw-silver)}
+.dw-band--los .ico{color:var(--dw-silver)}
+.dw-needle{position:absolute;left:calc(var(--v) / var(--max) * 100%);bottom:30px;top:-6px;border-left:3px solid var(--dw-mist)}
+.dw-needle span{position:absolute;left:14px;top:-4px;display:flex;align-items:center;gap:10px;white-space:nowrap;font-size:19px;color:var(--dw-text-2)}
+.dw-needle .ico{font-size:44px;width:2.2em;color:var(--dw-mist)}
+.dw-needle b{font:600 21px/1 var(--f-mono);color:var(--dw-mist)}
+.dw-bars{display:grid;gap:12px}
+.dw-bar{display:grid;grid-template-columns:300px 1fr 90px;align-items:center;gap:18px}
+.dw-bar span{font-size:20px;color:var(--dw-text-2)}
+.dw-bar i{display:block;height:14px;width:calc(var(--v) / var(--max) * 100%);border-radius:3px;background:var(--dw-silver);transform-origin:left}
+.dw-bar b{font:600 22px/1 var(--f-mono);color:var(--dw-mist)}
+.dw-bar--vtol i{background:var(--dw-energy);box-shadow:0 0 16px var(--dw-energy-glow)}
+.dw-bar--los i{background:transparent;border:1px solid var(--dw-silver)}
+.is-in .dw-bar i,.dw-inst.is-in .dw-bar i{animation:draw-x .9s var(--e-io) backwards}
+.dw-verdict{display:flex;align-items:flex-start;gap:18px;margin:0;padding:22px 28px;border-left:3px solid var(--dw-energy);background:linear-gradient(90deg,var(--dw-energy-haze),transparent 70%);font-size:23px;line-height:1.4;color:var(--dw-text-2)}
+.dw-verdict .ico{flex:none;font-size:32px;color:var(--dw-energy);margin-top:2px}
+.dw-verdict b{color:var(--dw-mist)}
+
+/* ---------- visuals: the regulatory envelope (15) ---------- */
+.dw-envl{gap:18px}
+.dw-envl-stage{position:relative;height:600px}
+.dw-envl-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.dw-envl-ground{stroke:var(--dw-hair-2);stroke-width:1.2}
+.dw-env{stroke-width:2;fill:none}
+.dw-env--now{stroke:var(--dw-energy);fill:var(--dw-energy-haze)}
+.dw-env--next{stroke:var(--dw-energy);stroke-opacity:.7}
+.dw-env--later{stroke:var(--dw-silver);stroke-dasharray:8 6}
+.dw-env--far{stroke:var(--dw-hair-2);stroke-dasharray:2 8}
+.dw-door circle{fill:var(--dw-night);stroke:var(--dw-energy);stroke-width:1.6}
+.dw-door use{color:var(--dw-energy)}
+.dw-zone{position:absolute;bottom:58px;left:calc(var(--x) / 1680 * 100%);width:calc(var(--w) / 1680 * 100%);display:flex;flex-direction:column;gap:6px}
+.dw-zone small{font:500 13px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dw-energy)}
+.dw-zone b{font-size:24px;color:var(--dw-mist)}
+.dw-zone span{font-size:17px;line-height:1.35;color:var(--dw-text-2);max-width:340px}
+.dw-zone--far small{color:var(--dw-text-3)}
+
+.is-on .dw-env{animation:fade-in .8s var(--e-out) backwards}
+.is-on .dw-env--next{animation-delay:.3s}.is-on .dw-env--later{animation-delay:.6s}.is-on .dw-env--far{animation-delay:.9s}
+.is-on .dw-zone{animation:enter .55s var(--e-out) backwards;animation-delay:calc(.3s + var(--k) * .3s)}
+
+/* ---------- the plan slides (6, 7, 16): technical drawing on fog ---------- */
+.slide:not(.slide--dark) .kicker{color:var(--p-700)}
+.dw-px16{color:var(--ink)}
+/* 6 · assets in elevation */
+.dw-assets{gap:40px}
+.dw-assets-panel{width:520px;display:grid;align-content:start}
+/* 7 · cut of the ground */
+.dw-cut{gap:20px}
+.dw-cut-stage{position:relative;flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:24px;padding:0 0 0 190px;
+  background:linear-gradient(transparent 0 58%,var(--dw-plan-line) 58% calc(58% + 2px),transparent calc(58% + 2px)),
+             linear-gradient(transparent 58%,color-mix(in srgb,var(--c-ink) 7%,transparent) 58%)}
+.dw-cut-sky,.dw-cut-soil{position:absolute;left:0;font-size:13px}
+.dw-cut-sky{top:0}.dw-cut-soil{top:calc(58% + 14px)}
+.dw-cut-col{position:relative;display:grid;grid-template-rows:58% 1fr;justify-items:center}
+.dw-cut-up,.dw-cut-dn{position:relative;width:96px;display:flex;justify-content:center}
+.dw-cut-up{align-items:flex-end}.dw-cut-dn{align-items:flex-start}
+.dw-cut-up i{display:block;width:100%;height:calc(var(--a) * 1%);background:var(--p-500);border-radius:4px 4px 0 0;transform-origin:bottom}
+.dw-cut-dn i{display:block;width:100%;height:calc((100 - var(--a)) * 1.1%);background:repeating-linear-gradient(135deg,var(--ink-3) 0 2px,transparent 2px 8px);border:1px solid var(--ink-3);border-top:0;transform-origin:top}
+.dw-cut-up>span{white-space:nowrap;position:absolute;bottom:calc(var(--a) * 1% + 10px);font:600 26px/1 var(--f-mono);color:var(--ink)}
+.dw-cut-dn>span{white-space:nowrap;position:absolute;top:calc((100 - var(--a)) * 1.1% + 10px);font:500 18px/1 var(--f-mono);color:var(--ink-3)}
+.dw-cut-col>b,.dw-cut-col>small,.dw-cut-col>p{position:absolute;left:0;right:0;text-align:center}
+.dw-cut-col>b{bottom:62px;font-size:21px}
+.dw-cut-col>small{bottom:42px;font-size:15px;color:var(--ink-3)}
+.dw-cut-col>p{bottom:0;min-height:36px;margin:0;font-size:15px;line-height:1.35;color:var(--ink-2);padding:0 8px}
+.dw-cut-col--none .dw-cut-up i{height:100%;background:transparent;border:2px dashed var(--ink-4);border-bottom:0}
+.dw-cut-col--none .dw-cut-dn i{height:44%;background:transparent;border:2px dashed var(--ink-4);border-top:0}
+.dw-cut-col--none .dw-cut-up>span{bottom:50%;font:500 15px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.is-on .dw-cut-up i{animation:dw-grow-y .9s var(--e-out) backwards;animation-delay:calc(.3s + var(--k) * .12s)}
+.is-on .dw-cut-dn i{animation:dw-grow-y .9s var(--e-out) backwards;animation-delay:calc(.8s + var(--k) * .12s)}
+@keyframes dw-grow-y{from{scale:1 0}}
+/* 16 · conductor cut to scale */
+.dw-safe{gap:44px}
+.dw-safe-stage{flex:1;min-width:0}
+.dw-safe-svg{width:100%;height:100%;overflow:visible}
+.dw-safe-ground{stroke:var(--dw-plan-line);stroke-width:2}
+.dw-z-peli{fill:var(--alert-fill);stroke:var(--dw-danger);stroke-width:1.6}
+.dw-z-prox{fill:none;stroke:var(--dw-danger);stroke-width:1.4;stroke-dasharray:6 6}
+.dw-cond{fill:var(--ink)}
+.dw-dim{fill:none;stroke:var(--ink-2);stroke-width:1.2}
+.dw-dim--v,.dw-dim--q{stroke-dasharray:4 4}
+.dw-dim-n{font:500 16px/1 var(--f-mono);fill:var(--ink-2)}
+.dw-kv{font:700 22px/1 var(--f-ui);fill:var(--ink)}
+.dw-tree{fill:none;stroke:var(--c-support);stroke-width:2}
+.dw-q{fill:none;stroke:var(--p-500);stroke-width:1.6;stroke-dasharray:3 6}
+.dw-drone16 .dw-px16{color:var(--p-500)}
+.dw-pad16{fill:none;stroke:var(--ink);stroke-width:1.6}
+.dw-scale-n{font:500 13px/1 var(--f-mono);letter-spacing:.1em;fill:var(--ink-3);text-transform:uppercase}
+.dw-rules{width:560px;margin:0;padding:0;list-style:none;display:grid;align-content:center;gap:22px}
+.dw-rules li{display:grid;grid-template-columns:40px 1fr;column-gap:14px}
+.dw-rule-n{grid-row:span 2;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--p-500);font:600 15px/1 var(--f-mono);color:var(--p-700)}
+.dw-rules b{font-size:22px;line-height:1.25}
+.dw-rules p{margin:4px 0 0;font-size:17px;line-height:1.4;color:var(--ink-2)}
+.is-on .dw-rules li{animation:enter .55s var(--e-out) backwards;animation-delay:calc(.4s + var(--k) * .12s)}
+.is-on .dw-z-prox,.is-on .dw-z-peli{animation:fade-in .9s var(--e-out) backwards;animation-delay:.2s}
+
+/* ---------- visuals: channels waiting for a signal (18) ---------- */
+.dw-chans .ask{background:var(--dw-night-3);border:1px solid var(--dw-hair);color:var(--dw-mist)}
+.dw-chans .ask:hover,.dw-chans .ask:focus-visible{border-color:var(--dw-energy)}
+.dw-ch-hd{display:flex;justify-content:space-between;align-items:center;width:100%}
+.dw-ch-hd .dw-tag{color:var(--dw-energy)}
+.dw-ch-st{font:500 12px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dw-text-3);padding:5px 8px;border:1px dashed var(--dw-hair-2);border-radius:4px}
+.dw-sig{display:block;width:100%;height:34px;margin:6px 0 4px}
+.dw-sig path{fill:none;stroke:var(--dw-silver);stroke-width:1.4;opacity:.6;vector-effect:non-scaling-stroke}
+.dw-chans .ask-p{color:var(--dw-text-2)}
+.dw-chans .ask-go{color:var(--dw-energy)}
+.is-on .dw-sig path{animation:dw-blink 2.4s steps(2) infinite}
+@keyframes dw-blink{50%{opacity:.2}}
+.slide--dark .stat--side{background:var(--dw-night-3);border-color:var(--dw-hair)}
+
+#grid .th :is(.dw-van-it,.dw-van-live,.dw-van-drone,.dw-bar i,.dw-env,.dw-zone,.dw-cut-up i,.dw-cut-dn i,.dw-rules li,.dw-z-prox,.dw-z-peli,.dw-sig path){animation:none}
+@media (prefers-reduced-motion:reduce){
+  .is-on :is(.dw-van-it,.dw-van-live,.dw-van-drone,.dw-bar i,.dw-env,.dw-zone,.dw-cut-up i,.dw-cut-dn i,.dw-rules li,.dw-z-prox,.dw-z-peli,.dw-sig path){animation:none}
+}
+
+/* ---------- polish (v0.2.1) ---------- */
+/* Map: the company in turn lifts its regions like slabs; the rest sink back. */
+.dw-map-r{transition:fill .5s var(--e-out),stroke .5s var(--e-out),translate .6s var(--e-out),opacity .5s var(--e-out)}
+.dw-map-r.is-hot{fill:color-mix(in srgb,var(--c-accent) 30%,var(--c-deep));stroke:var(--dw-energy);stroke-width:1.4;translate:0 -7px;
+  filter:drop-shadow(0 7px 0 color-mix(in srgb,var(--c-accent) 22%,var(--c-deep)))}
+.has-hot .dw-map-r:not(.is-hot){fill:var(--dw-night-2);opacity:.85}
+.has-hot .dw-map-relief{opacity:.7}
+#grid .dw-map-r{transition:none}
+
+/* Auto tour: the piece in turn carries a thin timer, so the room sees the walk moving on. */
+.dw-co,.dw-van-it{position:relative}
+.dw-touring.dw-timing :is(.dw-co,.dw-van-it).is-picked::after{content:'';position:absolute;left:14px;right:14px;bottom:4px;height:2px;border-radius:2px;
+  background:var(--dw-energy);transform-origin:left;animation:dw-timer 3.8s linear both}
+@keyframes dw-timer{from{scale:0 1}}
+#grid .th :is(.dw-co,.dw-van-it)::after{display:none}
+
+/* Slide 9: the panorama box grows upward so its headers sit closer to the title; the drawing stays where it was. */
+.dw-pano{height:540px}
+.dw-pano-svg{inset:auto 0 0 0;height:430px}
+.dw-pz-hd{padding-top:4px}
+.dw-pz-hd b{font-size:22px}
+.dw-pz-ft{gap:10px;padding-bottom:10px}
+/* The permit of each mode: a status line with its mark, not a pill. */
+.dw-gate{display:flex;align-items:center;gap:9px;padding:0;border:0;border-radius:0;font-size:12px;letter-spacing:.14em;color:var(--dw-text-2)}
+.dw-gate::before{content:'';flex:none;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--dw-silver)}
+.dw-gate--ok{color:var(--dw-energy)}
+.dw-gate--ok::before{background:var(--dw-energy);border-color:var(--dw-energy);box-shadow:0 0 10px var(--dw-energy-glow)}
+.dw-gate--lock::before{border-style:dashed;border-color:var(--dw-text-2)}
+
+/* ---------- transitions (v0.2.2) ---------- */
+/* One night under the whole deck: between two dark slides only the content moves; the graticule and the glow stay put.
+   The night lives on #deck while the move is a fade (both slides step aside, so neither may carry its own ground);
+   a carry does not move the slides and a wipe (night ↔ plan) must cover what it leaves, so both keep their ground. Overview thumbnails are outside #deck and keep their own background. */
+#deck[data-tone=dark]{
+  background:
+    radial-gradient(1200px 700px at 12% 118%,var(--dw-energy-haze),transparent 62%),
+    repeating-linear-gradient(0deg,var(--dw-grat) 0 1px,transparent 1px 96px),
+    repeating-linear-gradient(90deg,var(--dw-grat) 0 1px,transparent 1px 96px),
+    var(--dw-night)}
+#deck[data-tx=fade][data-tone=dark] .slide--dark{background:transparent}
+
+/* Dividers enter in order: the towers rise one by one, the wires are strung left to right, then the circuit number,
+   and last the current runs up to this section's tower. */
+.is-on .dw-span-tower{animation:dw-rise .7s var(--e-out) backwards;animation-delay:calc(.2s + var(--k) * 90ms)}
+.is-on .dw-span-n{animation:fade-in .6s var(--e-out) backwards;animation-delay:calc(.5s + var(--k) * 90ms)}
+.is-on .dw-span-wire{stroke-dasharray:1;animation:dw-string .9s var(--e-io) backwards;animation-delay:calc(.35s + var(--k) * 110ms)}
+.is-on .dw-span-flow{animation:dw-flow-span 2.4s linear 1.4s infinite backwards}
+.is-on.divider .big{animation:rise .9s var(--e-out) .55s forwards}
+.is-on.divider .sec-in li{animation-delay:calc(1.1s + var(--k) * 60ms)}
+@keyframes dw-rise{from{opacity:0;translate:0 26px}}
+@keyframes dw-string{from{stroke-dashoffset:1}}
+#grid .th :is(.dw-span-tower,.dw-span-n,.dw-span-wire,.dw-span-flow){animation:none}
+@media (prefers-reduced-motion:reduce){
+  .is-on :is(.dw-span-tower,.dw-span-n,.dw-span-wire,.dw-span-flow){animation:none}
+}
+
+/* Agenda: one drone flies the whole line (deck/local.js); the per-span drones are retired. */
+.dw-van-drone{display:none}
+.dw-van-pilot{opacity:0;transition:opacity .4s var(--e-out)}
+.dw-van-pilot.is-flying{opacity:1}
+.dw-van-pilot .dw-px{color:var(--dw-energy)}
+.dw-van-pilot{filter:drop-shadow(0 0 8px var(--dw-energy-glow))}
+
+/* ---------- 6 · the voltage staircase (v0.2.3) ---------- */
+.dw-lead-s{font-size:24px;margin-top:14px}
+.dw-assets{margin-top:30px}
+.dw-stairs{position:relative;flex:1;min-width:0;align-self:center;aspect-ratio:1180/620}
+.dw-stairs-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.dw-stairs-solid{fill:color-mix(in srgb,var(--c-ink) 5%,transparent)}
+.dw-stairs-edge{fill:none;stroke:var(--dw-plan-line);stroke-width:2}
+.dw-stairs-flow{fill:none;stroke:var(--p-500);stroke-width:3;stroke-dasharray:10 18;stroke-linecap:round}
+.is-on .dw-stairs-flow{animation:dw-stair-flow 1.6s linear infinite}
+@keyframes dw-stair-flow{to{stroke-dashoffset:-28}}
+.dw-st{color:var(--ink-3);fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;transition:color .4s var(--e-out),opacity .4s var(--e-out)}
+.dw-st use{stroke:none}
+.dw-st path{stroke-width:1.2}
+.dw-st--off{opacity:.45}
+.dw-gen-box{fill:none;stroke:var(--border);stroke-dasharray:5 6}
+.dw-st.is-hot{color:var(--p-500)}
+.dw-st.is-hot.dw-st--off{opacity:.9}
+.dw-step{position:absolute;left:calc(var(--x) / 1180 * 100%);top:calc(var(--y) / 620 * 100%);width:calc(var(--w) / 1180 * 100%);
+  display:flex;flex-direction:column;gap:4px;padding:10px 14px;border:1px solid transparent;border-radius:var(--r-ctl);background:transparent;
+  font:inherit;text-align:left;color:var(--ink);cursor:pointer;transition:background .3s var(--e-out),border-color .3s var(--e-out)}
+.dw-step .dw-tag{font-size:12px;color:var(--p-700)}
+.dw-step b{font-size:23px;letter-spacing:-.015em;line-height:1.1}
+.dw-step small{font-size:15px;line-height:1.3;color:var(--ink-2)}
+.dw-step--chip{padding:8px 12px}
+.dw-step--chip b{font-size:18px}
+.dw-step--chip small{font-size:13px}
+.dw-step--off{opacity:.55}
+.dw-step.is-picked,.dw-step:focus-visible{background:var(--surface);border-color:var(--p-300);box-shadow:var(--lift)}
+.dw-touring.dw-timing .dw-step.is-picked::after{content:'';position:absolute;left:14px;right:14px;bottom:4px;height:2px;border-radius:2px;
+  background:var(--p-500);transform-origin:left;animation:dw-timer 3.8s linear both}
+.is-on .dw-step{animation:enter .55s var(--e-out) backwards;animation-delay:calc(.3s + var(--k) * 100ms)}
+.is-on .dw-st{animation:fade-in .6s var(--e-out) backwards;animation-delay:.2s}
+.dw-assets-panel{width:470px}
+#grid .th :is(.dw-step,.dw-st,.dw-stairs-flow){animation:none}
+#grid .th .dw-step::after{display:none}
+@media (prefers-reduced-motion:reduce){.is-on :is(.dw-step,.dw-st,.dw-stairs-flow){animation:none}}
+
+/* ---------- phones and tablets (v0.2.4): a landscape canvas, done right — see the frame block in deck/local.js ---------- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#deck{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+/* Footer and progress ride the canvas, at its scale (on a 16:9 screen nothing changes). */
+#chrome{left:var(--dw-fx,0px);right:auto;bottom:var(--dw-fy,0px);width:1920px;transform-origin:0 100%;scale:var(--dw-k,1)}
+#bar{left:var(--dw-fx,0px);bottom:var(--dw-fy,0px);transform-origin:0 100%;scale:var(--dw-bx,1) var(--dw-k,1)}
+/* Touch screens have no keyboard: the key help stays out. */
+@media (hover:none){#help{display:none}}
+/* Upright phone: the invitation to turn it above the slide, the controls under it and always at hand. */
+#dw-turn{display:none}
+.dw-upright #dw-turn{display:flex;position:fixed;left:0;right:0;bottom:calc(100% - var(--dw-fy) + 22px);justify-content:center;align-items:center;gap:10px;
+  padding:0 24px;text-align:center;font:500 13px/1.35 var(--f-mono);letter-spacing:0;color:var(--on-dark-3);pointer-events:none;animation:fade-in .8s var(--e-out) .6s backwards}
+.dw-upright #dw-turn svg{width:22px;height:22px;fill:none;stroke:var(--dw-energy);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.dw-upright #nav{right:50%;translate:50% 0;bottom:max(24px,calc(var(--dw-fy) - 82px))}
+body.dw-upright.idle #nav{opacity:1;transform:none;pointer-events:auto}
