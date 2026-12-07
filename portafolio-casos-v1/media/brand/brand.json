@@ -1,0 +1,56 @@
+{
+  "name": "Neodaten",
+  "source": "Identidad Neodaten (manual de marca, 2026-12-07): lockup «Manual de Marcas - Neodaten-43» (logo.svg), isotipo «-47» (mark.svg), palabra sola «-42» (wordmark.svg, de referencia) e isotipo plano como motivo (motif.svg = el mismo isotipo, marca de agua monocroma; la versión con degradado del manual NO se usa por decisión de Leon, 2026-12-07). Paleta del manual: lima #ced600, casi negro #010203, gris frío #c2c9cd. Derivados, no del manual: accent (lima 70 % + blanco), support (cian frío), decide (ámbar), alert (coral), paper y canvas (gris frío aclarado); elegidos para contraste ≥ 7:1 sobre #010203. Tipografía: Plus Jakarta Sans + Geist Mono, la pareja del producto Workstation (OFL).",
+  "scheme": "dark",
+  "colors": {
+    "brand": "#ced600",
+    "deep": "#010203",
+    "accent": "#dde24d",
+    "decide": "#ffb347",
+    "alert": "#ff6b5e",
+    "support": "#7fd3e6",
+    "ink": "#010203",
+    "paper": "#f4f6f7",
+    "canvas": "#e9ecee",
+    "soft": "#c2c9cd"
+  },
+  "fonts": {
+    "ui": {
+      "family": "Plus Jakarta Sans",
+      "fallback": "system-ui,sans-serif",
+      "regular": 400,
+      "bold": 600,
+      "titleTracking": "-.022em",
+      "license": "SIL Open Font License 1.1 (OFL-plus-jakarta-sans.txt)",
+      "files": [
+        {
+          "file": "plus-jakarta-sans-latin.woff2",
+          "weight": "400 800",
+          "subset": "latin"
+        },
+        {
+          "file": "plus-jakarta-sans-latin-ext.woff2",
+          "weight": "400 800",
+          "subset": "latin-ext"
+        }
+      ]
+    },
+    "mono": {
+      "family": "Geist Mono",
+      "fallback": "ui-monospace,monospace",
+      "license": "SIL Open Font License 1.1 (OFL-geist-mono.txt)",
+      "files": [
+        {
+          "file": "geist-mono-latin.woff2",
+          "weight": "400 600",
+          "subset": "latin"
+        },
+        {
+          "file": "geist-mono-latin-ext.woff2",
+          "weight": "400 600",
+          "subset": "latin-ext"
+        }
+      ]
+    }
+  }
+}
