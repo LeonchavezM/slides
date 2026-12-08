@@ -1,0 +1,85 @@
+/* ============================================================
+   presentacion-leonstyle — design tokens. THE ONLY FILE OF THE DECK THAT CARRIES A COLOR.
+   Two blocks:
+   - brand:base   the brand's own values (colors, fonts, weights). Written by _src/brand.mjs from
+                  media/brand/brand.json: change the brand there, never here by hand.
+   - derived      ramps, states, surfaces and effects, all color-mix() of the base. Same for every brand.
+   Components (system.css, motion.css, visuals.css) only read the derived names; a hex or rgb() anywhere else
+   fails the QA (_src/build.mjs, rule 1).
+   ============================================================ */
+:root{
+  /* brand:base */
+  --c-brand:#A35F22;--c-deep:#29282E;--c-accent:#D7873A;--c-decide:#C99A6E;--c-alert:#C2492E;--c-support:#5B6B3A;
+  --c-ink:#29282E;--c-paper:#FFFFFF;--c-canvas:#EAEAEA;
+  --f-ui:'DM Sans',system-ui,sans-serif;--f-mono:'JetBrains Mono',ui-monospace,monospace;
+  --w-reg:400;--w-bold:700;
+  --c-x-silver:#C4C4C4;--c-x-mist:#EAEAEA;
+  /* /brand:base */
+
+  /* Primary ramp: the brand, emphasis on light slides */
+  --p-50:color-mix(in srgb,var(--c-brand) 7%,var(--c-paper));--p-100:color-mix(in srgb,var(--c-brand) 14%,var(--c-paper));
+  --p-200:color-mix(in srgb,var(--c-brand) 28%,var(--c-paper));--p-300:color-mix(in srgb,var(--c-brand) 50%,var(--c-paper));
+  --p-400:color-mix(in srgb,var(--c-brand) 75%,var(--c-paper));--p-500:var(--c-brand);
+  --p-600:color-mix(in srgb,var(--c-brand) 85%,var(--c-ink));--p-700:color-mix(in srgb,var(--c-brand) 80%,var(--c-ink));
+  --p-900:color-mix(in srgb,var(--c-brand) 30%,var(--c-ink));
+  /* Dark slides: their background, and every piece that has to match it */
+  --dark:var(--c-deep);
+  /* Accent ramp: emphasis on dark slides, "exists / done" */
+  --m-100:color-mix(in srgb,var(--c-accent) 25%,var(--c-paper));--m-300:color-mix(in srgb,var(--c-accent) 60%,var(--c-paper));
+  --m-500:var(--c-accent);
+  /* Decide ramp: "the client decides", seeded values */
+  --o-50:color-mix(in srgb,var(--c-decide) 14%,var(--c-paper));--o-100:color-mix(in srgb,var(--c-decide) 26%,var(--c-paper));
+  --o-200:color-mix(in srgb,var(--c-decide) 48%,var(--c-paper));--o-500:var(--c-decide);
+  --o-700:color-mix(in srgb,var(--c-decide) 35%,var(--c-ink));
+
+  /* Surfaces and text */
+  --bg:var(--c-canvas);--surface:var(--c-paper);--inset:color-mix(in srgb,var(--c-ink) 5%,var(--c-canvas));
+  --border:color-mix(in srgb,var(--c-ink) 12%,var(--c-paper));--divider:color-mix(in srgb,var(--c-ink) 7%,var(--c-paper));
+  --ink:var(--c-ink);--ink-2:color-mix(in srgb,var(--c-ink) 82%,var(--c-paper));--ink-3:color-mix(in srgb,var(--c-ink) 72%,var(--c-paper));
+  --ink-4:color-mix(in srgb,var(--c-ink) 40%,var(--c-paper));--off:color-mix(in srgb,var(--c-ink) 18%,var(--c-paper));
+  --white:var(--c-paper);--letterbox:color-mix(in srgb,var(--c-ink) 70%,black);
+  --logo-ink:var(--c-logo-ink,var(--c-ink)); /* the color of the official "black" logo files, when the brand has one */
+  --scrim:color-mix(in srgb,var(--c-ink) 78%,transparent);
+
+  /* States */
+  --ok:var(--c-accent);--ok-fill:color-mix(in srgb,var(--c-accent) 16%,var(--c-paper));
+  --ok-text:color-mix(in srgb,var(--c-accent) 35%,var(--c-ink));--ok-bd:color-mix(in srgb,var(--c-accent) 45%,var(--c-paper));
+  --warn:color-mix(in srgb,var(--c-alert) 50%,var(--c-decide));--warn-fill:color-mix(in srgb,var(--warn) 14%,var(--c-paper));
+  --warn-text:color-mix(in srgb,var(--warn) 50%,var(--c-ink));--warn-bd:color-mix(in srgb,var(--warn) 40%,var(--c-paper));
+  --alert:var(--c-alert);--alert-fill:color-mix(in srgb,var(--c-alert) 12%,var(--c-paper));
+  --alert-text:color-mix(in srgb,var(--c-alert) 60%,var(--c-ink));--alert-bd:color-mix(in srgb,var(--c-alert) 35%,var(--c-paper));
+
+  /* Series: up to three actors, audiences or lanes that need a hue each (trio, merge, flow map, lanes) */
+  --series-1:var(--c-brand);--series-2:color-mix(in srgb,var(--c-accent) 70%,var(--c-ink));--series-3:var(--c-support);
+  --series-1-fill:var(--p-50);--series-2-fill:var(--ok-fill);--series-3-fill:color-mix(in srgb,var(--c-support) 14%,var(--c-paper));
+
+  /* Light and depth */
+  --ambient:radial-gradient(1500px 900px at 108% -18%,color-mix(in srgb,var(--c-brand) 9%,transparent),transparent 62%);
+  --ambient-dark:radial-gradient(1400px 900px at 100% -10%,color-mix(in srgb,var(--c-accent) 14%,transparent),transparent 60%);
+  --shadow-ink:color-mix(in srgb,var(--c-ink) 18%,transparent);
+  --shadow-soft:color-mix(in srgb,var(--c-ink) 7%,transparent);
+  --shadow-brand:color-mix(in srgb,var(--c-brand) 70%,transparent);
+  --lift:0 1px 2px var(--shadow-soft),0 14px 30px -22px var(--shadow-ink);
+  --glass:color-mix(in srgb,var(--c-paper) 10%,transparent);
+  --glass-bd:color-mix(in srgb,var(--c-paper) 24%,transparent);
+  --glass-solid:color-mix(in srgb,var(--c-paper) 10%,var(--c-deep));
+  --on-dark-2:color-mix(in srgb,var(--c-paper) 80%,transparent);
+  --on-dark-3:color-mix(in srgb,var(--c-paper) 70%,transparent);
+  --glow:color-mix(in srgb,var(--c-brand) 14%,transparent);
+  --glow-mint:color-mix(in srgb,var(--c-accent) 30%,transparent);
+  --motif-on-light:.55;--motif-on-dark:.08; /* opacity of the optional brand motif on the cover and on dividers */
+
+  /* Visuals: connection lines, and how far the pieces step back while one is explored */
+  --wire:color-mix(in srgb,var(--c-ink) 26%,var(--c-paper));
+  --dim:.3;
+
+  /* Terminal and system map: the dark glass of a console and the faint grid of a blueprint */
+  --term-bg:color-mix(in srgb,var(--c-ink) 88%,var(--c-deep));--term-bar:color-mix(in srgb,var(--c-paper) 8%,var(--term-bg));
+  --term-ink:color-mix(in srgb,var(--c-paper) 86%,transparent);--term-dim:color-mix(in srgb,var(--c-paper) 48%,transparent);
+  --blueprint:color-mix(in srgb,var(--c-brand) 16%,transparent);--blueprint-dark:color-mix(in srgb,var(--c-paper) 9%,transparent);
+
+  /* Shape and motion */
+  --r-chip:8px;--r-ctl:10px;--r-card:14px;--r-sheet:18px;--r-big:26px;
+  --e-out:cubic-bezier(.16,1,.3,1);--e-pop:cubic-bezier(.34,1.32,.64,1);--e-io:cubic-bezier(.65,0,.25,1);
+  --e-in:cubic-bezier(.4,0,.9,.4);--e-glide:cubic-bezier(.22,1,.36,1);
+}
