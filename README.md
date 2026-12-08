@@ -10,5 +10,5 @@ Presentaciones publicadas como sitio estático (GitHub Pages). Una carpeta por p
 
 | Carpeta | Presentación | Origen |
 |---|---|---|
-| `la-red-caso-por-caso/` | La red, caso por caso (DataWing, v0.2) | `entregables/infraestructura-planes-vuelo_2026-12-09/` del proyecto DataWing Aenor |
+| `la-red-caso-por-caso/` | La red, caso por caso (DataWing, v0.4) | `entregables/infraestructura-planes-vuelo_2026-12-09/` del proyecto DataWing Aenor |
 | `portafolio-casos-v1/` | Portafolio de casos Neodaten (v1, 2026-12-07; congelada al enviarse) | `entregables/portafolio-casos_2026-12-04/` de un proyecto de cliente |

@@ -530,3 +530,213 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulati
 .dw-upright #dw-turn svg{width:22px;height:22px;fill:none;stroke:var(--dw-energy);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .dw-upright #nav{right:50%;translate:50% 0;bottom:max(24px,calc(var(--dw-fy) - 82px))}
 body.dw-upright.idle #nav{opacity:1;transform:none;pointer-events:auto}
+
+/* ---------- visuals v0.4: the plan, drawn (FuVeX 14, price 15, permits 18, pilots 19, paths 20, growth 23) ----------
+   Every slide is a scene of the same night: silver is what exists or belongs to others, the current is ours. The rest
+   state (PDF, overview, reduced motion) is the finished drawing; entries use from + backwards. */
+.dw-tag--hot{color:var(--dw-energy)}
+.dw-duel,.dw-price,.dw-paths,.dw-grow{gap:26px}
+.dw-sc{position:relative}
+.dw-sc-svg{display:block;width:100%;height:auto;overflow:visible}
+.dw-sc-ground{fill:none;stroke:var(--dw-hair-2);stroke-width:1.4}
+.dw-sc-wire{fill:none;stroke:var(--dw-silver);stroke-opacity:.6;stroke-width:1.4}
+.dw-sc-route{fill:none;stroke:var(--dw-hair-2);stroke-width:1.6;stroke-dasharray:4 10;stroke-linecap:round}
+.dw-sc-beam{fill:var(--dw-energy-haze);stroke:none}
+
+/* 14 · the grid split in two */
+.dw-sc-hd{display:grid;grid-template-columns:3fr 4fr;margin-bottom:18px}
+.dw-sc-hd .dw-tag+.dw-tag{padding-left:24px}
+.dw-sc--duel::before{content:'';position:absolute;left:calc(3 / 7 * 100%);right:0;top:-18px;bottom:0;background:linear-gradient(180deg,var(--dw-energy-haze),transparent 85%);box-shadow:inset 0 2px 0 var(--dw-energy)}
+.dw-sc--duel>*{position:relative}
+.dw-sc-border{stroke:var(--dw-energy);stroke-width:1.6;stroke-dasharray:3 8}
+.dw-sc-b .dw-px{color:var(--dw-energy)}
+.dw-sc-b .dw-sc-route,.dw-sc-orbit{stroke:var(--dw-energy);stroke-opacity:.6}
+.dw-sc-live{fill:none;stroke:var(--dw-energy);stroke-width:2.4;filter:drop-shadow(0 0 6px var(--dw-energy-glow))}
+.dw-sc-orbit{fill:none;stroke-width:1.6;stroke-dasharray:4 10;stroke-linecap:round}
+.dw-sc-pts{fill:none;stroke:var(--dw-energy-hi);stroke-width:3.4;stroke-linecap:round}
+.dw-sc-pts--veg{stroke:var(--dw-silver);stroke-opacity:.65;stroke-width:2.8}
+.dw-sc-cells{display:grid;grid-template-columns:repeat(7,1fr);margin-top:10px}
+.dw-sc-cells>div{display:flex;flex-direction:column;gap:8px;padding:10px 18px 18px 0}
+.dw-sc-cells>.is-ours{padding-left:24px;padding-right:6px}
+.dw-sc-cells b{font-size:25px;line-height:1.15;letter-spacing:-.015em;color:var(--dw-mist);white-space:nowrap}
+.dw-sc-cells .is-ours b{color:var(--dw-energy)}
+.dw-sc-cells span{font-size:18px;line-height:1.35;color:var(--dw-text-2)}
+.is-on .dw-sc-a{animation:fade-in .7s var(--e-out) .2s backwards}
+.is-on .dw-sc-b,.is-on .dw-sc--duel::before,.is-on .dw-sc-border{animation:fade-in .9s var(--e-out) .9s backwards}
+.is-on .dw-sc-cells>div{animation:enter .55s var(--e-out) backwards;animation-delay:calc(.4s + var(--k) * 130ms)}
+.is-on .dw-sc-fly{animation:dw-patrol 9s var(--e-io) infinite alternate}
+.is-on .dw-sc-hover{animation:dw-bob 3s var(--e-io) infinite alternate}
+.is-on .dw-sc-hover--2{animation-delay:-1.5s}
+.is-on :is(.dw-sc-route,.dw-sc-orbit){animation:dw-dash 2.6s linear infinite}
+@keyframes dw-patrol{from{translate:-260px 0}to{translate:250px 0}}
+
+/* 15 · three flights on one € axis */
+.dw-race{display:grid;gap:14px}
+.dw-race-r{display:grid;grid-template-columns:230px 1fr;align-items:center}
+.dw-race-n{font-size:23px;font-weight:600;color:var(--dw-text-2)}
+.dw-race-t{position:relative;display:flex;align-items:center;gap:16px;height:58px;white-space:nowrap}
+.dw-race-t i{flex:none;width:calc(var(--v) / var(--max) * 74%);height:12px;border-radius:6px;background:var(--dw-silver);transform-origin:left}
+.dw-race-c{flex:none;width:92px;height:46px;color:var(--dw-silver)}
+.dw-race-t b{font:600 42px/1 var(--f-mono);letter-spacing:-.03em;color:var(--dw-mist)}
+.dw-race-t small{font-size:19px;color:var(--dw-text-3)}
+.dw-race-r--fx i{background:linear-gradient(90deg,var(--dw-silver) calc(var(--a) / var(--v) * 100%),transparent 0),repeating-linear-gradient(135deg,var(--dw-silver) 0 2px,transparent 2px 8px)}
+.dw-race-r--us .dw-race-n,.dw-race-r--us b,.dw-race-r--us .dw-race-c{color:var(--dw-energy)}
+.dw-race-r--us i{background:linear-gradient(90deg,var(--dw-energy) 45%,var(--dw-energy-haze));box-shadow:0 0 22px var(--dw-energy-haze)}
+.dw-race-r--us b{text-shadow:0 0 26px var(--dw-energy-glow)}
+.dw-plus{display:flex;gap:10px}
+.dw-plus span{padding:9px 14px;border:1px solid var(--dw-energy);border-radius:6px;font-size:18px;line-height:1;color:var(--dw-mist);background:var(--dw-energy-haze)}
+.dw-race-ax{margin:2px 0 0 230px;font-size:13px}
+.is-on .dw-race-t i{animation:draw-x 1.1s var(--e-io) backwards;animation-delay:calc(.3s + var(--k) * .35s)}
+.is-on .dw-race-c{animation:dw-arrive 1.1s var(--e-io) backwards;animation-delay:calc(.3s + var(--k) * .35s)}
+.is-on .dw-race-t :is(b,small){animation:fade-in .5s var(--e-out) backwards;animation-delay:calc(1.2s + var(--k) * .35s)}
+@keyframes dw-arrive{from{translate:calc(var(--v) / var(--max) * -1040px) 0;rotate:-4deg}}
+.dw-scen{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--dw-hair-2);border-bottom:1px solid var(--dw-hair)}
+.dw-scen header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding:16px 0 4px}
+.dw-scen article{display:flex;flex-direction:column;gap:12px;padding:16px 28px 20px;border-left:1px solid var(--dw-hair)}
+.dw-scen header+article{border-left:0;padding-left:0}
+.dw-scen article>b{font-size:26px;line-height:1.15;letter-spacing:-.015em;color:var(--dw-mist)}
+.dw-scen p{margin:0;font-size:18px;line-height:1.35;color:var(--dw-text-2)}
+.dw-own{display:flex;gap:10px}
+.dw-own>span{flex:1;display:grid;justify-items:center;gap:8px;padding:12px 4px 11px;border:1px solid var(--dw-hair-2);border-radius:8px;color:var(--dw-silver)}
+.dw-own .ico{width:54px;height:32px}
+.dw-own em{font:500 15px/1 var(--f-ui,inherit);font-style:normal}
+.dw-own>.is-ours{border-color:var(--dw-energy);background:var(--dw-energy-haze);color:var(--dw-energy)}
+.dw-own>.is-theirs{border-style:dashed}
+.dw-key{display:flex;align-items:center;gap:10px;margin:0;font-size:17px;color:var(--dw-text-2)}
+.dw-key i{width:14px;height:14px;border-radius:50%;border:1.5px dashed var(--dw-silver)}
+.dw-key *+i,.dw-key i+i,.dw-key i:not(:first-child){margin-left:18px}
+.dw-key i.is-ours{border:0;background:var(--dw-energy)}
+
+.dw-band--los span{padding:5px 12px;border-radius:4px;background:var(--dw-night)}
+
+/* 17 · the envelope: the arcs above the ground, their permits below it */
+.dw-envl-stage{height:560px}
+.dw-env--now{fill:none}
+.dw-env-fill{fill:var(--dw-energy-haze)}
+.dw-zone{bottom:auto;top:388px}
+.dw-env-fly--energy .dw-px{color:var(--dw-energy)}
+.dw-env-fly--mist .dw-px{color:var(--dw-mist)}
+.dw-env-fly--far{opacity:.45}
+.is-on .dw-env-fly{animation:dw-depart-env .9s var(--e-out) backwards;animation-delay:calc(.4s + var(--k) * .3s)}
+.is-on .dw-env-fly .dw-px{animation:dw-bob 3s var(--e-io) infinite alternate}
+@keyframes dw-depart-env{from{opacity:0;translate:-90px 60px}}
+
+/* 24 · the side figure reads on the night */
+.slide--dark .stat--side .v{color:var(--dw-energy)}
+.slide--dark .stat--side .t{color:var(--dw-mist)}
+.slide--dark .stat--side p{color:var(--dw-text-2)}
+
+/* 18 · the permit stairs, climbed by the drone */
+.dw-climb-wrap{gap:22px}
+.dw-climb{position:relative;aspect-ratio:1680/570}
+.dw-climb-svg{position:absolute;left:0;top:0;width:100%;height:auto;overflow:visible;-webkit-mask:linear-gradient(black 55%,transparent 88%);mask:linear-gradient(black 55%,transparent 88%)}
+.dw-cl-solid{fill:color-mix(in srgb,var(--c-x-silver) 7%,transparent)}
+.dw-cl-edge{fill:none;stroke:var(--dw-silver);stroke-width:2.4;stroke-dasharray:1}
+.dw-cl-gate{fill:none;stroke:var(--dw-energy);stroke-width:4;stroke-dasharray:1;filter:drop-shadow(0 0 8px var(--dw-energy-glow))}
+.dw-cl-route{fill:none;stroke:var(--dw-energy);stroke-opacity:.4;stroke-width:1.6;stroke-dasharray:3 10;stroke-linecap:round}
+.dw-cl-fly{offset-distance:100%;offset-rotate:0deg;filter:drop-shadow(0 0 8px var(--dw-energy-glow))}
+.dw-cl-fly .dw-px,.dw-gr-fly .dw-px,.dw-rt-fly .dw-px{color:var(--dw-energy)}
+.dw-climb ol{margin:0;padding:0;list-style:none}
+.dw-climb li{position:absolute;left:calc(var(--k) * 20%);width:20%;top:calc(var(--y) / 570 * 100% + 20px);padding:0 22px;display:flex;flex-direction:column;gap:9px}
+.dw-climb b{font-size:25px;line-height:1.15;letter-spacing:-.015em;color:var(--dw-mist)}
+.dw-climb p{margin:0;font-size:18px;line-height:1.36;color:var(--dw-text-2)}
+.dw-climb .dw-tag{font-size:14px}
+.dw-cl-hot .dw-tag{color:var(--dw-energy)}
+.is-on .dw-cl-edge{animation:dw-string 2.6s var(--e-io) .2s backwards}
+.is-on .dw-cl-gate{animation:dw-string .7s var(--e-io) 2s backwards}
+.is-on .dw-cl-solid{animation:fade-in 1.4s var(--e-out) .4s backwards}
+.is-on .dw-cl-fly{animation:dw-travel 4.2s var(--e-io) .3s backwards}
+.is-on .dw-climb li{animation:enter .55s var(--e-out) backwards;animation-delay:calc(.4s + var(--k) * .5s)}
+@keyframes dw-travel{from{offset-distance:0%}}
+.dw-nums{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:40px;border-top:1px solid var(--dw-hair);padding-top:20px}
+.dw-nums p{margin:0;display:flex;align-items:center;gap:18px}
+.dw-nums b{font:600 34px/1 var(--f-mono);letter-spacing:-.03em;color:var(--dw-energy);white-space:nowrap}
+.dw-nums span{max-width:300px;font-size:18px;line-height:1.35;color:var(--dw-text-2)}
+
+/* 19 · three flights, each with the class plate that opens it */
+.dw-pd2{gap:30px}
+.dw-lanes{display:grid;gap:8px}
+.dw-ln{display:grid;grid-template-columns:270px 780px 150px 1fr;align-items:center;gap:28px;border-bottom:1px solid var(--dw-hair);padding-bottom:8px}
+.dw-ln svg{order:2;width:100%;height:auto;overflow:visible}
+.dw-ln-p{order:1;display:flex;flex-direction:column;gap:10px}
+.dw-ln-p b{font-size:25px;line-height:1.15;color:var(--dw-mist)}
+.dw-ln strong{order:3;justify-self:center;padding:14px 18px;border:2px solid var(--dw-silver);border-radius:8px;font:600 40px/1 var(--f-mono);letter-spacing:-.02em;color:var(--dw-mist)}
+.dw-ln p{order:4;margin:0;font-size:19px;line-height:1.38;color:var(--dw-text-2)}
+.dw-ln .dw-px{color:var(--dw-silver)}
+.dw-ln .dw-ln-fly .dw-px{color:var(--dw-mist)}
+.dw-ln-sight{stroke:var(--dw-mist);stroke-opacity:.5;stroke-width:1.6;stroke-dasharray:3 8;stroke-linecap:round}
+.dw-ln-link{fill:none;stroke:var(--dw-energy);stroke-width:1.8;stroke-dasharray:4 10;stroke-linecap:round}
+.dw-ln-dist{fill:none;stroke:var(--dw-text-3);stroke-width:1.4}
+.dw-ln--hot .dw-tag{color:var(--dw-energy)}
+.dw-ln--hot strong{border-color:var(--dw-energy);color:var(--dw-energy);box-shadow:0 0 24px var(--dw-energy-glow);font-size:32px}
+.dw-ln--hot .dw-ln-fly .dw-px{color:var(--dw-energy)}
+.is-on .dw-ln{animation:fade-in .6s var(--e-out) backwards;animation-delay:calc(.2s + var(--k) * .4s)}
+.is-on .dw-ln-fly{animation:dw-depart 1.5s var(--e-out) backwards;animation-delay:calc(.3s + var(--k) * .4s)}
+.is-on .dw-ln strong{animation:pop-in .5s var(--e-out) backwards;animation-delay:calc(1.1s + var(--k) * .4s)}
+.is-on :is(.dw-ln-sight,.dw-ln-link){animation:dw-dash 2.6s linear infinite}
+@keyframes dw-depart{from{translate:-260px 50px;opacity:0}}
+.dw-chain{display:grid;grid-template-columns:repeat(3,1fr);gap:56px}
+.dw-chain>div{position:relative;display:flex;gap:18px;align-items:flex-start}
+.dw-chain>div+div::before{content:'';position:absolute;left:-44px;top:26px;width:30px;border-top:2px dashed var(--dw-energy)}
+.dw-chain .ico{flex:none;width:52px;height:52px;padding:12px;border:1.5px solid var(--dw-hair-2);border-radius:50%;color:var(--dw-silver)}
+.dw-chain .is-ours .ico{border-color:var(--dw-energy);color:var(--dw-energy);background:var(--dw-energy-haze)}
+.dw-chain p{margin:0;display:grid;gap:6px}
+.dw-chain b{font-size:22px;line-height:1.2;color:var(--dw-mist)}
+.dw-chain span{font-size:17px;line-height:1.38;color:var(--dw-text-2)}
+
+/* 20 · three routes to the first flight */
+.dw-routes{position:relative;aspect-ratio:1680/490}
+.dw-routes-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.dw-rt-h{position:absolute;top:0;left:calc(var(--x) / 1680 * 100%);translate:-50% 0;width:230px;text-align:center;font-size:19px;font-weight:600;line-height:1.2;color:var(--dw-mist)}
+.dw-rt-col{stroke:var(--dw-hair);stroke-width:1;stroke-dasharray:2 8}
+.dw-rt-todo{stroke:var(--dw-silver);stroke-opacity:.6;stroke-width:2;stroke-dasharray:6 8}
+.dw-rt--hot .dw-rt-todo{stroke:var(--dw-energy)}
+.dw-rt-done{stroke:var(--dw-energy);stroke-width:6;stroke-dasharray:1;stroke-linecap:round;filter:drop-shadow(0 0 8px var(--dw-energy-glow))}
+.dw-rt-ok{fill:var(--dw-energy)}
+.dw-rt-tick{fill:none;stroke:var(--dw-night);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.dw-rt-no{fill:var(--dw-night);stroke:var(--dw-silver);stroke-width:2}
+.dw-rt--hot .dw-rt-no{stroke:var(--dw-energy)}
+.dw-rt-half{fill:var(--dw-silver)}
+.dw-routes article{position:absolute;left:0;width:430px;top:calc(var(--y) / 490 * 100% - 46px);display:flex;flex-direction:column;gap:8px}
+.dw-routes article b{font-size:25px;line-height:1.15;letter-spacing:-.015em;color:var(--dw-mist)}
+.dw-routes article p{margin:0;font-size:17px;line-height:1.36;color:var(--dw-text-2)}
+.dw-routes .is-ours .dw-tag{color:var(--dw-energy)}
+.dw-key--rt{padding-left:calc(485 / 1680 * 100%)}
+.dw-key i.is-half{border-style:solid;background:linear-gradient(90deg,var(--dw-silver) 50%,transparent 0)}
+.is-on .dw-rt{animation:fade-in .7s var(--e-out) backwards;animation-delay:calc(.3s + var(--k) * .25s)}
+.is-on .dw-routes article{animation:enter .55s var(--e-out) backwards;animation-delay:calc(.3s + var(--k) * .25s)}
+.is-on .dw-rt-done{animation:dw-string 1.5s var(--e-io) .8s backwards}
+.is-on .dw-rt-fly{animation:dw-lead 1.5s var(--e-io) .8s backwards}
+@keyframes dw-lead{from{translate:-520px 0}}
+
+/* 23 · one flight over a wind farm, a solar plant and an industrial roof */
+.dw-gr-mast{fill:none;stroke:var(--dw-silver);stroke-width:1.8;stroke-linejoin:round}
+.dw-gr-rotor{fill:var(--dw-night);stroke:var(--dw-silver);stroke-width:1.5;stroke-linejoin:round}
+.dw-gr-cell{fill:color-mix(in srgb,var(--c-x-silver) 8%,transparent);stroke:var(--dw-silver);stroke-width:1.4;stroke-linejoin:round}
+.dw-gr-cell--hot{fill:var(--dw-energy);stroke:var(--dw-energy-hi);filter:drop-shadow(0 0 10px var(--dw-energy-glow))}
+.dw-gr-hall{fill:none;stroke:var(--dw-energy);stroke-width:2;stroke-linejoin:round}
+.dw-gr-roof{stroke:var(--dw-energy-hi);stroke-width:6;stroke-linecap:round}
+.dw-gr-fly{offset-distance:100%;offset-rotate:0deg;filter:drop-shadow(0 0 8px var(--dw-energy-glow))}
+.dw-cols{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--dw-hair)}
+.dw-col{display:flex;flex-direction:column;gap:9px;padding:20px 28px 22px;border-left:1px solid var(--dw-hair)}
+.dw-col:first-child{border-left:0;padding-left:0}
+.dw-col p{margin:4px 0 0;font-size:19px;line-height:1.38;color:var(--dw-text-2)}
+.dw-col--hot{background:linear-gradient(180deg,var(--dw-energy-haze),transparent)}
+.dw-col--hot .dw-tag{color:var(--dw-energy)}
+.dw-big{font:600 60px/1 var(--f-mono);letter-spacing:-.03em;color:var(--dw-mist)}
+.dw-col--hot .dw-big{color:var(--dw-energy);text-shadow:0 0 26px var(--dw-energy-glow)}
+.dw-unit{font-size:18px;line-height:1.3;color:var(--dw-text-3)}
+.is-on .dw-gr-rotor{animation:spin var(--d) linear infinite}
+.is-on .dw-gr-z{animation:fade-in .8s var(--e-out) backwards;animation-delay:calc(.2s + var(--k) * .6s)}
+.is-on .dw-col{animation:enter .55s var(--e-out) backwards;animation-delay:calc(.4s + var(--k) * .6s)}
+.is-on .dw-gr-fly{animation:dw-travel 4s var(--e-io) .3s backwards}
+
+.is-on .dw-gr-beam{animation:fade-in .7s var(--e-out) 3.9s backwards}
+/* Once a drone arrives it keeps hovering: the scene never goes dead while the presenter talks. */
+.is-on :is(.dw-cl-fly,.dw-gr-fly,.dw-rt-fly,.dw-ln-fly) .dw-px{animation:dw-bob 2.8s var(--e-io) infinite alternate}
+.dw-key--rt i:last-of-type{border-style:solid}
+
+#grid .th :is(.dw-sc,.dw-race,.dw-climb,.dw-lanes,.dw-routes,.dw-envl-stage) *,#grid .th .dw-sc--duel::before{animation:none}
+@media (prefers-reduced-motion:reduce){
+  .is-on :is(.dw-sc,.dw-race,.dw-climb,.dw-lanes,.dw-routes,.dw-envl-stage) *,.is-on .dw-sc--duel::before{animation:none}
+}
