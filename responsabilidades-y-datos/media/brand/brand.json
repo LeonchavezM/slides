@@ -1,0 +1,6 @@
+{ "name": "Acuario Michin",
+  "source": "Identidad de Acuario Michin tal como vive en PARA-GRUPO-03 y en el sitio: marino, azul y amarillo.",
+  "colors": { "brand":"#2D3B8E","deep":"#2A336F","accent":"#FFD200","decide":"#F78E1E","alert":"#F78E1E","support":"#5A87C6","ink":"#282E5C","paper":"#FFFFFF","canvas":"#FFFFFF" },
+  "fonts": {
+    "ui": {"family":"DM Sans","fallback":"system-ui,sans-serif","regular":400,"bold":700,"files":[{"file":"DMSans-Variable.ttf","weight":"100 1000","subset":"latin"}]},
+    "mono": {"family":"JetBrains Mono","fallback":"ui-monospace,monospace","files":[{"file":"jetbrains-mono-latin-500-normal.woff2","weight":500,"subset":"latin"}]} } }
