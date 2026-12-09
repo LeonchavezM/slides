@@ -327,7 +327,7 @@
 .inm-seg--f3{background:color-mix(in srgb,var(--c-brand) 66%,var(--c-deep));color:var(--inm-text)}
 .inm-seg--id{background:var(--inm-sky-2);padding:22px 16px}
 .inm-seg--ar{background:var(--c-soft);padding:22px 16px}
-.inm-seg--id b,.inm-seg--ar b{font-size:40px}
+.inm-seg--id b,.inm-seg--ar b{font-size:40px;white-space:nowrap}
 .inm-seg--id span,.inm-seg--ar span{font-size:17px}
 .is-on .inm-seg:not(.f){animation:inm-grow-x .9s var(--e-out) backwards;transform-origin:0 50%;animation-delay:calc(.45s + var(--k) * 140ms)}
 .inm-uso-sum{display:flex;flex-direction:column;gap:12px;font-size:23px;color:var(--inm-text-2)}
