@@ -13,3 +13,4 @@ Presentaciones publicadas como sitio estático (GitHub Pages). Una carpeta por p
 | `la-red-caso-por-caso/` | La red, caso por caso (DataWing, v1.1) | `entregables/infraestructura-planes-vuelo_2026-12-09/` del proyecto DataWing Aenor |
 | `portafolio-casos-v1/` | Portafolio de casos Neodaten (v1, 2026-12-07; congelada al enviarse) | `entregables/portafolio-casos_2026-12-04/` de un proyecto de cliente |
 | `responsabilidades-y-datos/` | Hasta dónde llega cada área y qué destraba los datos (v1.2, 2026-12-08) | `presentacion_2026-12-08/` de un proyecto de cliente |
+| `inmobia-propuesta-inversion/` | Inmobia, propuesta de inversión para el family office (v7.5 animada, 2026-12-09) | `entregables/inmobia-deck_2026-12-09/` del proyecto Inmobia |

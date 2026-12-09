@@ -1,0 +1,90 @@
+{
+  "name": "Inmobia",
+  "source": "Marca de Inmobia (paquete oficial «Logos Inmobia», copia byte a byte en 04-desarrollo/mobile-design/brand/source/inmobia-principal-46.svg; DD-117) y project.config.json → branding: terracota #D58E70 (accentColor) y marina #162437 (accentStrongColor). logo.svg = la palabra «Inmobia» del archivo -46; mark.svg = el símbolo de las tres tarjetas del mismo archivo. Los azules #C8E3F1 y #B5DAF1 y el gris #475466 son los del propio logo (extra). Derivados, no del manual: accent (terracota aclarada para texto sobre marina), decide (ámbar), alert (rojo coral, sólo para pérdida), support (azul del logo), paper/canvas/soft (neutros fríos). Esquema oscuro: la marina es la noche de la obra. Tipografía DM Sans + JetBrains Mono, la misma de la propuesta (01-propuesta/CLAUDE.md § 06), OFL.",
+  "scheme": "dark",
+  "colors": {
+    "brand": "#D58E70",
+    "deep": "#162437",
+    "accent": "#E9AE93",
+    "decide": "#E8BC6A",
+    "alert": "#F0767A",
+    "support": "#9FCBEA",
+    "ink": "#162437",
+    "paper": "#F4F6F9",
+    "canvas": "#E6EBF1",
+    "soft": "#AEBBCB",
+    "extra": {
+      "sky": "#C8E3F1",
+      "skyline": "#B5DAF1",
+      "steel": "#475466"
+    }
+  },
+  "fonts": {
+    "ui": {
+      "family": "DM Sans",
+      "fallback": "system-ui,sans-serif",
+      "regular": 400,
+      "bold": 700,
+      "license": "SIL Open Font License 1.1 (OFL-dm-sans.txt)",
+      "files": [
+        {
+          "file": "dm-sans-latin-400-normal.woff2",
+          "weight": 400,
+          "subset": "latin"
+        },
+        {
+          "file": "dm-sans-latin-ext-400-normal.woff2",
+          "weight": 400,
+          "subset": "latin-ext"
+        },
+        {
+          "file": "dm-sans-latin-700-normal.woff2",
+          "weight": 700,
+          "subset": "latin"
+        },
+        {
+          "file": "dm-sans-latin-ext-700-normal.woff2",
+          "weight": 700,
+          "subset": "latin-ext"
+        }
+      ]
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "fallback": "ui-monospace,monospace",
+      "license": "SIL Open Font License 1.1 (OFL-jetbrains-mono.txt)",
+      "files": [
+        {
+          "file": "jetbrains-mono-latin-400-normal.woff2",
+          "weight": 400,
+          "subset": "latin"
+        },
+        {
+          "file": "jetbrains-mono-latin-ext-400-normal.woff2",
+          "weight": 400,
+          "subset": "latin-ext"
+        },
+        {
+          "file": "jetbrains-mono-latin-500-normal.woff2",
+          "weight": 500,
+          "subset": "latin"
+        },
+        {
+          "file": "jetbrains-mono-latin-ext-500-normal.woff2",
+          "weight": 500,
+          "subset": "latin-ext"
+        },
+        {
+          "file": "jetbrains-mono-latin-600-normal.woff2",
+          "weight": 600,
+          "subset": "latin"
+        },
+        {
+          "file": "jetbrains-mono-latin-ext-600-normal.woff2",
+          "weight": 600,
+          "subset": "latin-ext"
+        }
+      ]
+    }
+  }
+}

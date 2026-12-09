@@ -1,0 +1,214 @@
+/* ============================================================
+   presentacion-leonstyle — design tokens. THE ONLY FILE OF THE DECK THAT CARRIES A COLOR.
+   Two blocks:
+   - brand:base   the brand's own values (colors, fonts, weights). Written by _src/brand.mjs from
+                  media/brand/brand.json: change the brand there, never here by hand.
+   - derived      ramps, states, surfaces and effects, all color-mix() of the base. Same for every brand.
+   Components (system.css, motion.css, visuals.css) only read the derived names; a hex or rgb() anywhere else
+   fails the QA (_src/build.mjs, rule 1).
+   Scheme (1.11): every derived color is mixed between two ends, --tx (where text lives) and --bs (where surfaces
+   live). Light, the default: text = ink, surfaces = paper. A brand with "scheme": "dark" gets <html data-scheme="dark">
+   (written by sprite.mjs) and the block at the end flips the ends: the explanation slides turn graphite, the
+   surfaces turn to glass and the same components read right without a single name of their own.
+   ============================================================ */
+:root{
+  /* brand:base */
+  --c-brand:#D58E70;--c-deep:#162437;--c-accent:#E9AE93;--c-decide:#E8BC6A;--c-alert:#F0767A;--c-support:#9FCBEA;
+  --c-ink:#162437;--c-paper:#F4F6F9;--c-canvas:#E6EBF1;
+  --f-ui:'DM Sans',system-ui,sans-serif;--f-mono:'JetBrains Mono',ui-monospace,monospace;
+  --w-reg:400;--w-bold:700;
+  --c-soft:#AEBBCB;
+  --c-x-sky:#C8E3F1;--c-x-skyline:#B5DAF1;--c-x-steel:#475466;
+  /* /brand:base */
+
+  /* Scheme ends (see the header): light by default */
+  --tx:var(--c-ink);--bs:var(--c-paper);--cv:var(--c-canvas);
+  --pb:var(--c-brand); /* the hue of the primary ramp: the brand in light; the dark scheme keeps the ramp neutral */
+
+  /* Primary ramp: the brand, emphasis on light slides */
+  --p-50:color-mix(in srgb,var(--pb) 7%,var(--bs));--p-100:color-mix(in srgb,var(--pb) 14%,var(--bs));
+  --p-200:color-mix(in srgb,var(--pb) 28%,var(--bs));--p-300:color-mix(in srgb,var(--pb) 50%,var(--bs));
+  --p-400:color-mix(in srgb,var(--pb) 75%,var(--bs));--p-500:var(--pb);
+  --p-600:color-mix(in srgb,var(--pb) 85%,var(--tx));--p-700:color-mix(in srgb,var(--pb) 80%,var(--tx));
+  --p-900:color-mix(in srgb,var(--c-brand) 30%,var(--c-ink));
+  /* Dark slides: their background, and every piece that has to match it */
+  --dark:var(--c-deep);
+  /* Accent ramp: emphasis on dark slides, "exists / done" */
+  --m-100:color-mix(in srgb,var(--c-accent) 25%,var(--bs));--m-300:color-mix(in srgb,var(--c-accent) 60%,var(--bs));
+  --m-500:var(--c-accent);
+  /* Decide ramp: "the client decides", seeded values */
+  --o-50:color-mix(in srgb,var(--c-decide) 14%,var(--bs));--o-100:color-mix(in srgb,var(--c-decide) 26%,var(--bs));
+  --o-200:color-mix(in srgb,var(--c-decide) 48%,var(--bs));--o-500:var(--c-decide);
+  --o-700:color-mix(in srgb,var(--c-decide) 35%,var(--tx));
+
+  /* Surfaces and text */
+  --bg:var(--cv);--surface:var(--bs);--inset:color-mix(in srgb,var(--tx) 5%,var(--cv));
+  --border:color-mix(in srgb,var(--tx) 12%,var(--bs));--divider:color-mix(in srgb,var(--tx) 7%,var(--bs));
+  --ink:var(--tx);--ink-2:color-mix(in srgb,var(--tx) 82%,var(--bs));--ink-3:color-mix(in srgb,var(--tx) 72%,var(--bs));
+  --ink-4:color-mix(in srgb,var(--tx) 40%,var(--bs));--off:color-mix(in srgb,var(--tx) 18%,var(--bs));
+  --white:var(--c-paper);--letterbox:color-mix(in srgb,var(--c-ink) 70%,black);
+  --logo-ink:var(--c-logo-ink,var(--c-ink)); /* the color of the official "black" logo files, when the brand has one */
+  --scrim:color-mix(in srgb,var(--c-ink) 78%,transparent);
+
+  /* States */
+  --ok:var(--c-accent);--ok-fill:color-mix(in srgb,var(--c-accent) 16%,var(--bs));
+  --ok-text:color-mix(in srgb,var(--c-accent) 35%,var(--tx));--ok-bd:color-mix(in srgb,var(--c-accent) 45%,var(--bs));
+  --warn:color-mix(in srgb,var(--c-alert) 50%,var(--c-decide));--warn-fill:color-mix(in srgb,var(--warn) 14%,var(--bs));
+  --warn-text:color-mix(in srgb,var(--warn) 50%,var(--tx));--warn-bd:color-mix(in srgb,var(--warn) 40%,var(--bs));
+  --alert:var(--c-alert);--alert-fill:color-mix(in srgb,var(--c-alert) 12%,var(--bs));
+  --alert-text:color-mix(in srgb,var(--c-alert) 60%,var(--tx));--alert-bd:color-mix(in srgb,var(--c-alert) 35%,var(--bs));
+
+  /* Series: up to three actors, audiences or lanes that need a hue each (trio, merge, flow map, lanes) */
+  --series-1:var(--c-brand);--series-2:color-mix(in srgb,var(--c-accent) 70%,var(--tx));--series-3:var(--c-support);
+  --series-1-fill:var(--p-50);--series-2-fill:var(--ok-fill);--series-3-fill:color-mix(in srgb,var(--c-support) 14%,var(--bs));
+
+  /* Light and depth */
+  --ambient:radial-gradient(1500px 900px at 108% -18%,color-mix(in srgb,var(--c-brand) 9%,transparent),transparent 62%);
+  --ambient-dark:radial-gradient(1400px 900px at 100% -10%,color-mix(in srgb,var(--c-accent) 14%,transparent),transparent 60%);
+  --shadow-ink:color-mix(in srgb,var(--c-ink) 18%,transparent);
+  --shadow-soft:color-mix(in srgb,var(--c-ink) 7%,transparent);
+  --shadow-brand:color-mix(in srgb,var(--c-brand) 70%,transparent);
+  --lift:0 1px 2px var(--shadow-soft),0 14px 30px -22px var(--shadow-ink);
+  --glass:color-mix(in srgb,var(--c-paper) 10%,transparent);
+  --glass-bd:color-mix(in srgb,var(--c-paper) 24%,transparent);
+  --glass-solid:color-mix(in srgb,var(--c-paper) 10%,var(--c-deep));
+  --on-dark-2:color-mix(in srgb,var(--c-paper) 80%,transparent);
+  --on-dark-3:color-mix(in srgb,var(--c-paper) 70%,transparent);
+  --glow:color-mix(in srgb,var(--c-brand) 14%,transparent);
+  --glow-mint:color-mix(in srgb,var(--c-accent) 30%,transparent);
+  --motif-on-light:.55;--motif-on-dark:.08; /* opacity of the optional brand motif on the cover and on dividers */
+
+  /* Visuals: connection lines, and how far the pieces step back while one is explored */
+  --wire:color-mix(in srgb,var(--tx) 26%,var(--bs));
+  --dim:.3;
+
+  /* Terminal and system map: the dark glass of a console and the faint grid of a blueprint */
+  --term-bg:color-mix(in srgb,var(--c-ink) 88%,var(--c-deep));--term-bar:color-mix(in srgb,var(--c-paper) 8%,var(--term-bg));
+  --term-ink:color-mix(in srgb,var(--c-paper) 86%,transparent);--term-dim:color-mix(in srgb,var(--c-paper) 48%,transparent);
+  --blueprint:color-mix(in srgb,var(--c-brand) 16%,transparent);--blueprint-dark:color-mix(in srgb,var(--c-paper) 9%,transparent);
+
+  /* Shape and motion */
+  --r-chip:8px;--r-ctl:10px;--r-card:14px;--r-sheet:18px;--r-big:26px;
+  --e-out:cubic-bezier(.16,1,.3,1);--e-pop:cubic-bezier(.34,1.32,.64,1);--e-io:cubic-bezier(.65,0,.25,1);
+  --e-in:cubic-bezier(.4,0,.9,.4);--e-glide:cubic-bezier(.22,1,.36,1);
+
+  /* 1.11 — roles every scheme needs, at today's values in light (a light deck does not change by a pixel) */
+  --on-brand:var(--white);                 /* text or icon on a solid brand fill (white on blue, ink on lime) */
+  --hero-fill:var(--p-500);                /* the one solid brand fill of a visual: the core of a map, the built tally */
+  --hero-bd:var(--hero-fill);--hero-ink:var(--on-brand);--hero-ink-2:var(--on-brand-2);--hero-mark:var(--on-brand-mark);
+  --hero-rule:var(--on-brand-glass-bd);       /* ink, border and inner rule of that hero fill: today's on-brand in a light brand */
+  --kicker-ink:var(--p-700);--kicker-mark:var(--p-500); /* the eyebrow of a slide and its dash */
+  --accent-ink:var(--p-500);               /* an .accent word on an explanation slide */
+  --divider-h2:var(--m-500);               /* the title of a divider */
+  --seal-fill:var(--p-500);--seal-bd:var(--p-500);--seal-ink:var(--on-brand-mark); /* the seal of the rules */
+  --track-title:var(--title-tracking,-.035em); /* tracking of h1–h3 (brand.json fonts.ui.titleTracking)*/
+  --on-brand-2:var(--on-dark-2);           /* secondary text on a brand fill */
+  --on-brand-mark:var(--m-500);            /* the accent mark (icon, eyebrow, door) on a brand fill */
+  --on-brand-glass:var(--glass);--on-brand-glass-bd:var(--glass-bd); /* a chip that sits on a brand fill */
+  --solid:var(--c-ink);                    /* the dark chip of the controls: go-to, sound note */
+  --cover-bg:var(--c-paper);               /* the cover's background */
+  --glass-fx:none;                         /* backdrop of a glass surface (cards, map boxes, captions) */
+  --grad-brand:var(--c-grad,linear-gradient(90deg,var(--p-300),var(--p-500) 45%,var(--p-700))); /* the brand ramp */
+  --grad-title:linear-gradient(100deg,var(--ink) 55%,var(--p-700));   /* the hero title (cover--hero) */
+  --halo:color-mix(in srgb,var(--c-brand) 22%,transparent);           /* the light around the hero isotype and the core */
+  --wire-glow:none;                        /* light along the wires of a sysmap */
+  --drift-anim:none;                       /* the slow drift of the stage light (dark scheme: amb-drift) */
+  --stage-light:none;                      /* the drifting light over the stage slides (dark scheme) */
+  --grad-lit:linear-gradient(100deg,var(--c-paper),var(--c-brand) 55%,color-mix(in srgb,var(--c-brand) 55%,var(--c-deep)));
+  --trail:0px;                             /* length of the light a sysmap packet leaves behind */
+  --core-glow:0 0 0 0 transparent;         /* halo of the core of a sysmap */
+  --dim-fx:none;                           /* depth of field of what a camera leaves out */
+  --big-ink:var(--white);--big-fill:none;  /* the number of a divider and of a score: solid, or the lit ramp */
+  --score-ink:var(--p-700);
+  --score-line:none;                       /* the line of light under a score */
+  --edge-fill:var(--m-500);                /* the leading edge of the curtain */
+  --ice:var(--white);                      /* the tip of the iceberg (berg) */
+  --cover-logo:var(--p-500);--cover-logo-h:130px; /* the cover logo: color and height */
+  --title-ink:currentColor;--title-fill:none; /* the cover title: solid, or the title gradient */
+}
+
+/* ============================================================
+   Dark scheme (brand.json "scheme": "dark" → <html data-scheme="dark">). Restraint is the rule: a near-monochrome
+   system (stage black, graphite, silver, paper) where the brand color is an accent, never a surface wash. Two blacks:
+   the stage (--dark: cover, dividers, statements, closing) and the graphite of the explanation slides (--cv), so the
+   curtain still marks the change of tone. The primary ramp turns neutral (--pb = paper): emphasis is paper on
+   graphite, solid fills are paper with ink, and no tint ever mixes the brand into black (that reads muddy). The brand
+   stays in a few precise places: the eyebrow dash and text, the accent ramp (--m-*: what moves, what is on, the
+   divider number), the one hero fill of a visual (--hero-fill) and the progress bar. Only derived names change here.
+   ============================================================ */
+:root[data-scheme="dark"]{
+  --tx:var(--c-paper);
+  --pb:var(--c-paper);
+  --cv:color-mix(in srgb,var(--c-paper) 3.5%,var(--c-deep));
+  --bs:color-mix(in srgb,var(--c-paper) 6.5%,var(--c-deep));
+  --surface:color-mix(in srgb,var(--bs) 86%,transparent);
+  --inset:color-mix(in srgb,var(--c-paper) 5%,transparent);
+  --border:color-mix(in srgb,var(--c-soft,var(--c-paper)) 11%,transparent);
+  --divider:color-mix(in srgb,var(--c-soft,var(--c-paper)) 8%,transparent);
+  --ink-2:var(--c-soft,color-mix(in srgb,var(--tx) 80%,var(--bs)));
+  --ink-3:color-mix(in srgb,var(--c-soft,var(--tx)) 80%,var(--bs));
+  --ink-4:color-mix(in srgb,var(--c-soft,var(--tx)) 58%,var(--bs));
+  --off:color-mix(in srgb,var(--c-soft,var(--tx)) 20%,var(--bs));
+  --letterbox:color-mix(in srgb,var(--c-deep) 60%,black);
+  --logo-ink:var(--c-paper);
+  --scrim:color-mix(in srgb,var(--c-deep) 82%,transparent);
+
+  /* the accent ramp is the brand itself: what moves, what is lit, what is "on" */
+  --m-500:var(--c-brand);
+  --m-300:color-mix(in srgb,var(--c-brand) 55%,var(--bs));
+  --m-100:color-mix(in srgb,var(--c-brand) 18%,var(--bs));
+  /* the hero of a visual is lit, not painted: a dark lime tint, a lime hairline, paper ink, a lime label */
+  --hero-fill:color-mix(in srgb,var(--c-brand) 8%,var(--bs));
+  --hero-bd:color-mix(in srgb,var(--c-brand) 72%,transparent);
+  --hero-ink:var(--c-paper);--hero-ink-2:var(--c-soft,var(--c-paper));--hero-mark:var(--c-brand);
+  --hero-rule:color-mix(in srgb,var(--c-brand) 24%,transparent);
+  --kicker-ink:var(--c-brand);--kicker-mark:var(--c-brand);
+  --accent-ink:var(--c-brand);
+  --divider-h2:var(--c-paper);
+  --seal-fill:var(--surface);--seal-bd:var(--glass-bd);--seal-ink:var(--c-brand);
+  --on-brand:var(--c-ink);
+  --on-brand-2:color-mix(in srgb,var(--c-ink) 66%,transparent);
+  --on-brand-mark:var(--c-ink);
+  --on-brand-glass:color-mix(in srgb,var(--c-ink) 7%,transparent);--on-brand-glass-bd:color-mix(in srgb,var(--c-ink) 18%,transparent);
+  /* «exists / done» and the second series: the soft neutral of the manual */
+  --ok:var(--c-soft,var(--c-paper));--ok-fill:color-mix(in srgb,var(--c-soft,var(--c-paper)) 10%,var(--bs));
+  --ok-text:color-mix(in srgb,var(--c-soft,var(--c-paper)) 60%,var(--c-paper));--ok-bd:color-mix(in srgb,var(--c-soft,var(--c-paper)) 30%,var(--bs));
+  --series-2:var(--c-soft,var(--c-paper));
+  --solid:color-mix(in srgb,var(--c-paper) 12%,var(--c-deep));
+  --cover-bg:var(--ambient-dark),var(--dark);
+
+  /* glass: barely there. A hairline, a faint top light, a quiet shadow */
+  --glass:color-mix(in srgb,var(--c-paper) 5%,transparent);
+  --glass-bd:color-mix(in srgb,var(--c-soft,var(--c-paper)) 13%,transparent);
+  --glass-solid:color-mix(in srgb,var(--c-paper) 6.5%,var(--c-deep));
+  --glass-fx:blur(16px) saturate(120%);
+  --shadow-ink:color-mix(in srgb,black 50%,transparent);
+  --shadow-soft:color-mix(in srgb,black 25%,transparent);
+  --shadow-brand:color-mix(in srgb,black 45%,transparent);
+  --lift:inset 0 1px 0 color-mix(in srgb,var(--c-paper) 6%,transparent),0 20px 40px -30px var(--shadow-ink);
+  --glow:color-mix(in srgb,var(--c-paper) 8%,transparent);
+  --glow-mint:color-mix(in srgb,var(--c-brand) 16%,transparent);
+  --halo:color-mix(in srgb,var(--c-brand) 12%,transparent);
+
+  /* light: one quiet source per slide, neutral on graphite, a touch of brand on the stage */
+  --ambient:radial-gradient(1400px 900px at 100% -20%,color-mix(in srgb,var(--c-paper) 3.5%,transparent),transparent 60%);
+  --ambient-dark:radial-gradient(1300px 900px at 100% -22%,color-mix(in srgb,var(--c-brand) 7%,transparent),transparent 58%);
+  --stage-light:radial-gradient(40% 44% at 78% 18%,color-mix(in srgb,var(--c-paper) 4%,transparent),transparent 70%);
+  --drift-anim:amb-drift;
+  --wire:color-mix(in srgb,var(--c-soft,var(--c-paper)) 20%,var(--bs));
+  --blueprint:color-mix(in srgb,var(--c-paper) 6%,transparent);
+  --blueprint-dark:color-mix(in srgb,var(--c-paper) 6%,transparent);
+
+  /* motion pieces: a short trail, no halos, a hairline under each figure */
+  --trail:44px;
+  --dim-fx:blur(2px);
+  --big-ink:var(--c-brand);
+  --score-ink:var(--c-paper);
+  --score-line:linear-gradient(90deg,var(--c-brand),transparent 70%);
+  --edge-fill:var(--c-brand);
+  --cover-logo:var(--c-paper);--cover-logo-h:84px; /* on the stage the motif leads; the lockup steps back */
+  --ice:linear-gradient(180deg,color-mix(in srgb,var(--c-soft,var(--c-paper)) 26%,var(--bs)),color-mix(in srgb,var(--c-soft,var(--c-paper)) 10%,var(--bs)));
+  /* voice: tighter corners read as an instrument, not an app */
+  --r-chip:4px;--r-ctl:6px;--r-card:10px;--r-sheet:12px;--r-big:16px;
+  --motif-on-light:.06;--motif-on-dark:0; /* the motif is a quiet watermark on the cover, absent on dividers */
+}
